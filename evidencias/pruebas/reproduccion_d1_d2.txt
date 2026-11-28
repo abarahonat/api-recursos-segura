@@ -1,0 +1,13 @@
+$ ./scripts/reproducir_defectos.sh
+### ANTES: variante vulnerable (lab_vulnerable, 127.0.0.1:8001)
+$ curl localhost:8001/recursos/3   # D1: ana solicita el recurso 3 (de bruno)
+{"id":3,"propietario_id":2,"titulo":"Monitor 27 pulgadas","descripcion":"Reemplazo de equipo dañado","monto":2300,"estado":"pendiente","aprobado_por":null} -> HTTP 200
+$ curl -G localhost:8001/recursos/buscar --data-urlencode "q=x' OR '1'='1' --" | jq -c '[.[] | {id, propietario_id, titulo}]'   # D2
+[{"id":1,"propietario_id":1,"titulo":"Licencia de software de diseño"},{"id":2,"propietario_id":1,"titulo":"Viáticos capacitación"},{"id":3,"propietario_id":2,"titulo":"Monitor 27 pulgadas"},{"id":4,"propietario_id":3,"titulo":"Servidor de pruebas"}]
+
+### DESPUÉS: versión corregida (app, 127.0.0.1:8000)
+$ curl localhost:8000/recursos/3   # D1: ana solicita el recurso 3 (de bruno)
+{"detail":"Recurso no encontrado"} -> HTTP 404
+$ curl -G localhost:8000/recursos/buscar --data-urlencode "q=x' OR '1'='1' --" | jq -c '[.[] | {id, propietario_id, titulo}]'   # D2
+[]
+

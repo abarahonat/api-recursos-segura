@@ -64,6 +64,7 @@ Variante vulnerable (solo en 127.0.0.1): `uvicorn lab_vulnerable.main:create_app
 python -m venv .venv-tools && .venv-tools/bin/pip install -r requirements-tools.txt   # herramientas aisladas
 python -m pytest -v                       # pruebas de controles
 python -m pytest -v tests/lab             # reproducción de D1 (BOLA) y D2 (SQLi) y retest
+./scripts/reproducir_defectos.sh          # mismo antes/después por HTTP (instancias en 8001 y 8000)
 ./scripts/verificar_local.sh              # pruebas + Semgrep + pip-audit + OPA + Checkov
 semgrep --test security/semgrep/          # casos de las reglas propias
 opa test security/opa -v                  # casos permitido / denegado de la política
