@@ -1,18 +1,25 @@
 # syntax=docker/dockerfile:1
-# Imagen base: python:3.12-slim (Debian, sin compiladores ni herramientas de desarrollo).
+# Imagen base: python:3.12-slim (Debian 13, sin compiladores ni herramientas de desarrollo).
 # Se eligió frente a python:3.12 (completa, ~1 GB, cientos de paquetes que la API no usa).
-FROM python:3.12-slim AS build
+# Fijada por digest para que cada build use exactamente la misma base (reproducibilidad).
+FROM python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
 COPY requirements.txt .
 # Solo versiones fijadas y verificadas por hash (protección de la cadena de suministro).
 RUN python -m venv /opt/venv \
- && /opt/venv/bin/pip install --require-hashes --no-deps -r requirements.txt
+ && /opt/venv/bin/pip install --require-hashes --no-deps -r requirements.txt \
+ && /opt/venv/bin/python -m pip uninstall -y pip   # el instalador no se necesita en ejecución
 
-FROM python:3.12-slim
+FROM python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH=/opt/venv/bin:$PATH \
     DB_PATH=/data/recursos.db
-RUN groupadd --system --gid 10001 api \
+# Parches de seguridad de Debian publicados después de la imagen base; se retira pip del sistema.
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/* \
+ && python -m pip uninstall -y pip \
+ && groupadd --system --gid 10001 api \
  && useradd --system --uid 10001 --gid api --no-create-home --shell /usr/sbin/nologin api \
  && mkdir -p /data && chown api:api /data
 COPY --from=build /opt/venv /opt/venv
