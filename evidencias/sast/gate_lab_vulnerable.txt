@@ -1,0 +1,7 @@
+$ python scripts/gates/semgrep_gate.py evidencias/sast/semgrep_lab_vulnerable.json
+::warning file=lab_vulnerable/router_vulnerable.py,line=17,title=Semgrep (advertencia) formatted-sql-query::Detected possible formatted SQL query. Use parameterized queries instead.
+::error file=lab_vulnerable/router_vulnerable.py,line=16,title=Semgrep (BLOQUEO) sql-construida-dinamicamente::La sentencia SQL se construye con f-string, concatenación o format(). Use marcadores (?) y pase los valores como parámetros (CWE-89, ASVS 1.
+::error file=lab_vulnerable/router_vulnerable.py,line=17,title=Semgrep (BLOQUEO) sqlalchemy-execute-raw-query::Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw quer
+::error file=lab_vulnerable/router_vulnerable.py,line=23,title=Semgrep (BLOQUEO) recurso-sin-autorizacion-de-propietario::El endpoint obtiene un recurso por identificador y no invoca autorizar_lectura() ni autorizar_aprobacion() antes de usarlo. Riesgo de BOLA/I
+Semgrep: 3 hallazgo(s) bloqueante(s), 1 advertencia(s).
+(código de salida: 1)

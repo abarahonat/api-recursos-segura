@@ -1,0 +1,824 @@
+﻿2026-11-28T01:40:56.2195252Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {65027344-0a18-4659-b44d-5f564b7175a0}
+Region: us-east-1
+Cloud: AWS
+##[endgroup]
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261122.23.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Complete job name: Puerta 4 · políticas OPA e IaC (Checkov)
+##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+with:
+  persist-credentials: false
+  repository: abarahonat/api-recursos-segura
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+##[endgroup]
+Syncing repository: abarahonat/api-recursos-segura
+##[group]Getting Git version info
+Working directory is '/home/runner/work/api-recursos-segura/api-recursos-segura'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/53d2308b-dcd3-4dfe-a2e3-a6c00b94b2bb' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/api-recursos-segura/api-recursos-segura
+Deleting the contents of '/home/runner/work/api-recursos-segura/api-recursos-segura'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/api-recursos-segura/api-recursos-segura
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/api-recursos-segura/api-recursos-segura/.git/
+[command]/usr/bin/git remote add origin https://github.com/abarahonat/api-recursos-segura
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-712177d1-9dd3-461b-a42e-53afc2b9805c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git.path /home/runner/work/_temp/git-credentials-712177d1-9dd3-461b-a42e-53afc2b9805c.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-712177d1-9dd3-461b-a42e-53afc2b9805c.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-712177d1-9dd3-461b-a42e-53afc2b9805c.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-712177d1-9dd3-461b-a42e-53afc2b9805c.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b235bfcd02c1c65f7ccc2332d14f3f625b892a19:refs/remotes/origin/main
+From https://github.com/abarahonat/api-recursos-segura
+ * [new ref]         b235bfcd02c1c65f7ccc2332d14f3f625b892a19 -> origin/main
+[command]/usr/bin/git branch --list --remote origin/main
+  origin/main
+[command]/usr/bin/git rev-parse refs/remotes/origin/main
+b235bfcd02c1c65f7ccc2332d14f3f625b892a19
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+b235bfcd02c1c65f7ccc2332d14f3f625b892a19
+##[group]Removing auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git.path
+includeif.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git.path
+/home/runner/work/_temp/git-credentials-712177d1-9dd3-461b-a42e-53afc2b9805c.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-712177d1\-9dd3\-461b\-a42e\-53afc2b9805c\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-712177d1-9dd3-461b-a42e-53afc2b9805c.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-712177d1\-9dd3\-461b\-a42e\-53afc2b9805c\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-712177d1-9dd3-461b-a42e-53afc2b9805c.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-712177d1\-9dd3\-461b\-a42e\-53afc2b9805c\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-712177d1-9dd3-461b-a42e-53afc2b9805c.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-712177d1\-9dd3\-461b\-a42e\-53afc2b9805c\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-712177d1-9dd3-461b-a42e-53afc2b9805c.config'
+##[endgroup]
+##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+with:
+  python-version: 3.12
+  check-latest: false
+  token: ***
+  mirror: https://raw.githubusercontent.com/actions/python-versions/main
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+##[endgroup]
+##[group]Installed versions
+Successfully set up CPython (3.12.16)
+##[endgroup]
+##[group]Run curl -sSfL -o opa "https://github.com/open-policy-agent/opa/releases/download/v${OPA_VERSION}/opa_linux_amd64_static"
+[36;1mcurl -sSfL -o opa "https://github.com/open-policy-agent/opa/releases/download/v${OPA_VERSION}/opa_linux_amd64_static"[0m
+[36;1mecho "${OPA_SHA256}  opa" | sha256sum -c -[0m
+[36;1mchmod +x opa && sudo mv opa /usr/local/bin/opa[0m
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+opa: OK
+##[group]Run opa test security/opa -v
+[36;1mopa test security/opa -v[0m
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+security/opa/politicas_test.rego:15:
+data.ci.politicas_test.test_configuracion_segura_es_permitida: PASS (434.306µs)
+security/opa/politicas_test.rego:19:
+data.ci.politicas_test.test_contenedor_sin_user_es_denegado: PASS (542.56µs)
+security/opa/politicas_test.rego:34:
+data.ci.politicas_test.test_dependencia_sin_hash_es_denegada: PASS (1.079431ms)
+security/opa/politicas_test.rego:29:
+data.ci.politicas_test.test_imagen_latest_es_denegada: PASS (1.287415ms)
+security/opa/politicas_test.rego:24:
+data.ci.politicas_test.test_user_root_es_denegado: PASS (1.207396ms)
+security/opa/politicas_test.rego:44:
+data.ci.politicas_test.test_etiqueta_sin_digest_solo_advierte: PASS (1.12866ms)
+security/opa/politicas_test.rego:39:
+data.ci.politicas_test.test_dependencia_sin_version_es_denegada: PASS (867.247µs)
+--------------------------------------------------------------------------------
+PASS: 7/7
+##[group]Run mkdir -p reportes
+[36;1mmkdir -p reportes[0m
+[36;1mpython scripts/gates/opa_input.py Dockerfile requirements.txt > reportes/opa-input.json[0m
+[36;1mopa eval -d security/opa/politicas.rego -i reportes/opa-input.json 'data.ci.politicas.warn[x]' --format raw \[0m
+[36;1m  | sed -n 's/^/::warning title=OPA (advertencia)::/p' || true[0m
+[36;1mopa eval -d security/opa/politicas.rego -i reportes/opa-input.json 'data.ci.politicas' --format pretty | tee reportes/opa-resultado.txt[0m
+[36;1m# --fail-defined: código de salida 1 si existe al menos una denegación.[0m
+[36;1mopa eval --fail-defined -d security/opa/politicas.rego -i reportes/opa-input.json 'data.ci.politicas.deny[x]' --format raw[0m
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+##[warning]W-01 Dockerfile: python:3.12-slim usa etiqueta y no digest; fijar por @sha256 para builds reproducibles
+{
+  "deny": [],
+  "warn": [
+    "W-01 Dockerfile: python:3.12-slim usa etiqueta y no digest; fijar por @sha256 para builds reproducibles"
+  ]
+}
+##[group]Run pip install "checkov==${CHECKOV_VERSION}"
+[36;1mpip install "checkov==${CHECKOV_VERSION}"[0m
+[36;1mcheckov -d infra/terraform --config-file security/checkov.yaml -o cli -o json --output-file-path console,reportes/[0m
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+Collecting checkov==3.4.11
+  Downloading checkov-3.4.11-py3-none-any.whl.metadata (26 kB)
+Collecting bc-jsonpath-ng==1.6.1 (from checkov==3.4.11)
+  Downloading bc_jsonpath_ng-1.6.1-py3-none-any.whl.metadata (17 kB)
+Collecting pycep-parser==0.5.1 (from checkov==3.4.11)
+  Downloading pycep_parser-0.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting tabulate<0.10.0,>=0.9.0 (from checkov==3.4.11)
+  Downloading tabulate-0.9.0-py3-none-any.whl.metadata (34 kB)
+Collecting colorama<0.5.0,>=0.4.3 (from checkov==3.4.11)
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting termcolor<2.4.0,>=1.1.0 (from checkov==3.4.11)
+  Downloading termcolor-2.3.0-py3-none-any.whl.metadata (5.3 kB)
+Collecting junit-xml<2.0,>=1.9 (from checkov==3.4.11)
+  Downloading junit_xml-1.9-py2.py3-none-any.whl.metadata (3.2 kB)
+Collecting dpath==2.1.3 (from checkov==3.4.11)
+  Downloading dpath-2.1.3-py3-none-any.whl.metadata (15 kB)
+Collecting pyyaml<7.0.0,>=6.0.0 (from checkov==3.4.11)
+  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting boto3==1.35.49 (from checkov==3.4.11)
+  Downloading boto3-1.35.49-py3-none-any.whl.metadata (6.7 kB)
+Collecting gitpython<4.0.0,>=3.1.30 (from checkov==3.4.11)
+  Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+Collecting jmespath<2.0.0,>=1.0.0 (from checkov==3.4.11)
+  Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting tqdm<5.0.0,>=4.65.0 (from checkov==3.4.11)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting packaging<24.0,>=23.0 (from checkov==3.4.11)
+  Downloading packaging-23.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting cloudsplaining<0.8.0,>=0.7.0 (from checkov==3.4.11)
+  Downloading cloudsplaining-0.7.0-py3-none-any.whl.metadata (21 kB)
+Collecting networkx<2.7 (from checkov==3.4.11)
+  Downloading networkx-2.6.3-py3-none-any.whl.metadata (5.0 kB)
+Collecting dockerfile-parse<3.0.0,>=2.0.0 (from checkov==3.4.11)
+  Downloading dockerfile_parse-2.0.1-py2.py3-none-any.whl.metadata (3.3 kB)
+Collecting docker<8.0.0,>=6.0.1 (from checkov==3.4.11)
+  Downloading docker-7.2.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting configargparse<2.0.0,>=1.5.3 (from checkov==3.4.11)
+  Downloading configargparse-1.10.2-py3-none-any.whl.metadata (25 kB)
+Collecting argcomplete<4.0.0,>=3.0.0 (from checkov==3.4.11)
+  Downloading argcomplete-3.8.0-py3-none-any.whl.metadata (16 kB)
+Collecting typing-extensions<5.0.0,>=4.5.0 (from checkov==3.4.11)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting importlib-metadata<8.0.0,>=6.0.0 (from checkov==3.4.11)
+  Downloading importlib_metadata-7.2.1-py3-none-any.whl.metadata (4.6 kB)
+Collecting cachetools<6.0.0,>=5.2.0 (from checkov==3.4.11)
+  Downloading cachetools-5.5.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting cyclonedx-python-lib<12.0.0,>=8.0.0 (from checkov==3.4.11)
+  Downloading cyclonedx_python_lib-11.13.0-py3-none-any.whl.metadata (6.9 kB)
+Collecting packageurl-python<0.14.0,>=0.11.1 (from checkov==3.4.11)
+  Downloading packageurl_python-0.13.4-py3-none-any.whl.metadata (5.1 kB)
+Collecting click<9.0.0,>=8.1.0 (from checkov==3.4.11)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting aiohttp<3.15.0,>=3.8.0 (from checkov==3.4.11)
+  Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting aiodns<4.0.0,>=3.0.0 (from checkov==3.4.11)
+  Downloading aiodns-3.6.1-py3-none-any.whl.metadata (5.8 kB)
+Collecting aiomultiprocess<0.10.0,>=0.9.0 (from checkov==3.4.11)
+  Downloading aiomultiprocess-0.9.1-py3-none-any.whl.metadata (4.8 kB)
+Collecting schema<=0.7.5 (from checkov==3.4.11)
+  Downloading schema-0.7.5-py2.py3-none-any.whl.metadata (34 kB)
+Collecting jsonschema<5.0.0,>=4.17.0 (from checkov==3.4.11)
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting prettytable<4.0.0,>=3.6.0 (from checkov==3.4.11)
+  Downloading prettytable-3.19.0-py3-none-any.whl.metadata (37 kB)
+Collecting charset-normalizer<4.0.0,>=3.1.0 (from checkov==3.4.11)
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting requests<3.0.0,>=2.28.0 (from checkov==3.4.11)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting yarl<2.0.0,>=1.9.1 (from checkov==3.4.11)
+  Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting spdx-tools<0.9.0,>=0.8.0 (from checkov==3.4.11)
+  Downloading spdx_tools-0.8.5-py3-none-any.whl.metadata (15 kB)
+Collecting license-expression<31.0.0,>=30.1.0 (from checkov==3.4.11)
+  Downloading license_expression-30.4.4-py3-none-any.whl.metadata (11 kB)
+Collecting rustworkx<1.0.0,>=0.13.0 (from checkov==3.4.11)
+  Downloading rustworkx-0.18.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (10 kB)
+Collecting pydantic<3.0.0,>=2.0.0 (from checkov==3.4.11)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting asteval==1.0.6 (from checkov==3.4.11)
+  Downloading asteval-1.0.6-py3-none-any.whl.metadata (6.2 kB)
+Collecting bc-detect-secrets==1.5.55 (from checkov==3.4.11)
+  Downloading bc_detect_secrets-1.5.55-py3-none-any.whl.metadata (23 kB)
+Collecting urllib3>=1.26.20 (from checkov==3.4.11)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting bc-python-hcl2==0.4.5 (from checkov==3.4.11)
+  Downloading bc_python_hcl2-0.4.5-py3-none-any.whl.metadata (4.4 kB)
+Collecting platformdirs<5.0.0,>=4.0.0 (from checkov==3.4.11)
+  Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+Collecting ecdsa<1.0.0,>=0.19.0 (from checkov==3.4.11)
+  Downloading ecdsa-0.19.2-py2.py3-none-any.whl.metadata (29 kB)
+Collecting unidiff (from bc-detect-secrets==1.5.55->checkov==3.4.11)
+  Downloading unidiff-1.0.1-py3-none-any.whl.metadata (8.2 kB)
+Collecting ply (from bc-jsonpath-ng==1.6.1->checkov==3.4.11)
+  Downloading ply-3.11-py2.py3-none-any.whl.metadata (844 bytes)
+Collecting decorator (from bc-jsonpath-ng==1.6.1->checkov==3.4.11)
+  Downloading decorator-5.3.2-py3-none-any.whl.metadata (4.1 kB)
+Collecting lark>=1.0.0 (from bc-python-hcl2==0.4.5->checkov==3.4.11)
+  Downloading lark-1.3.1-py3-none-any.whl.metadata (1.8 kB)
+Collecting botocore<1.36.0,>=1.35.49 (from boto3==1.35.49->checkov==3.4.11)
+  Downloading botocore-1.35.99-py3-none-any.whl.metadata (5.7 kB)
+Collecting s3transfer<0.11.0,>=0.10.0 (from boto3==1.35.49->checkov==3.4.11)
+  Downloading s3transfer-0.10.4-py3-none-any.whl.metadata (1.7 kB)
+Collecting regex>=2022.1.18 (from pycep-parser==0.5.1->checkov==3.4.11)
+  Downloading regex-2026.11.25-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting pycares<5,>=4.9.0 (from aiodns<4.0.0,>=3.0.0->checkov==3.4.11)
+  Downloading pycares-4.11.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (4.5 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp<3.15.0,>=3.8.0->checkov==3.4.11)
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp<3.15.0,>=3.8.0->checkov==3.4.11)
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting attrs>=17.3.0 (from aiohttp<3.15.0,>=3.8.0->checkov==3.4.11)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp<3.15.0,>=3.8.0->checkov==3.4.11)
+  Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp<3.15.0,>=3.8.0->checkov==3.4.11)
+  Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp<3.15.0,>=3.8.0->checkov==3.4.11)
+  Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting python-dateutil<3.0.0,>=2.1 (from botocore<1.36.0,>=1.35.49->boto3==1.35.49->checkov==3.4.11)
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting cached-property (from cloudsplaining<0.8.0,>=0.7.0->checkov==3.4.11)
+  Downloading cached_property-2.0.1-py3-none-any.whl.metadata (10 kB)
+Collecting click-option-group (from cloudsplaining<0.8.0,>=0.7.0->checkov==3.4.11)
+  Downloading click_option_group-0.5.10-py3-none-any.whl.metadata (5.9 kB)
+Collecting jinja2 (from cloudsplaining<0.8.0,>=0.7.0->checkov==3.4.11)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting markdown (from cloudsplaining<0.8.0,>=0.7.0->checkov==3.4.11)
+  Downloading markdown-3.11.4-py3-none-any.whl.metadata (5.1 kB)
+Collecting policy-sentry<0.14,>=0.13.0 (from cloudsplaining<0.8.0,>=0.7.0->checkov==3.4.11)
+  Downloading policy_sentry-0.13.2-py3-none-any.whl.metadata (1.3 kB)
+Collecting py-serializable<3,>=2.1.0 (from cyclonedx-python-lib<12.0.0,>=8.0.0->checkov==3.4.11)
+  Downloading py_serializable-2.2.0-py3-none-any.whl.metadata (4.5 kB)
+Collecting sortedcontainers<3,>=2.4.0 (from cyclonedx-python-lib<12.0.0,>=8.0.0->checkov==3.4.11)
+  Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+Collecting six>=1.9.0 (from ecdsa<1.0.0,>=0.19.0->checkov==3.4.11)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting gitdb<5,>=4.0.1 (from gitpython<4.0.0,>=3.1.30->checkov==3.4.11)
+  Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+Collecting smmap<6,>=3.0.1 (from gitdb<5,>=4.0.1->gitpython<4.0.0,>=3.1.30->checkov==3.4.11)
+  Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+Collecting zipp>=0.5 (from importlib-metadata<8.0.0,>=6.0.0->checkov==3.4.11)
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema<5.0.0,>=4.17.0->checkov==3.4.11)
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema<5.0.0,>=4.17.0->checkov==3.4.11)
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema<5.0.0,>=4.17.0->checkov==3.4.11)
+  Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting boolean.py>=4.0 (from license-expression<31.0.0,>=30.1.0->checkov==3.4.11)
+  Downloading boolean_py-5.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting beautifulsoup4 (from policy-sentry<0.14,>=0.13.0->cloudsplaining<0.8.0,>=0.7.0->checkov==3.4.11)
+  Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting orjson (from policy-sentry<0.14,>=0.13.0->cloudsplaining<0.8.0,>=0.7.0->checkov==3.4.11)
+  Downloading orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (42 kB)
+Collecting wcwidth>=0.3.5 (from prettytable<4.0.0,>=3.6.0->checkov==3.4.11)
+  Downloading wcwidth-0.9.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)
+Collecting defusedxml<0.8.0,>=0.7.1 (from py-serializable<3,>=2.1.0->cyclonedx-python-lib<12.0.0,>=8.0.0->checkov==3.4.11)
+  Downloading defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+Collecting cffi>=1.5.0 (from pycares<5,>=4.9.0->aiodns<4.0.0,>=3.0.0->checkov==3.4.11)
+  Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3.0.0,>=2.0.0->checkov==3.4.11)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3.0.0,>=2.0.0->checkov==3.4.11)
+  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic<3.0.0,>=2.0.0->checkov==3.4.11)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting idna<4,>=2.5 (from requests<3.0.0,>=2.28.0->checkov==3.4.11)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting certifi>=2023.5.7 (from requests<3.0.0,>=2.28.0->checkov==3.4.11)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting numpy<3,>=1.16.0 (from rustworkx<1.0.0,>=0.13.0->checkov==3.4.11)
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting contextlib2>=0.5.5 (from schema<=0.7.5->checkov==3.4.11)
+  Downloading contextlib2-21.6.0-py2.py3-none-any.whl.metadata (4.1 kB)
+Collecting beartype (from spdx-tools<0.9.0,>=0.8.0->checkov==3.4.11)
+  Downloading beartype-0.23.1-py3-none-any.whl.metadata (35 kB)
+Collecting rdflib (from spdx-tools<0.9.0,>=0.8.0->checkov==3.4.11)
+  Downloading rdflib-7.6.0-py3-none-any.whl.metadata (12 kB)
+Collecting semantic_version (from spdx-tools<0.9.0,>=0.8.0->checkov==3.4.11)
+  Downloading semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+Collecting uritools (from spdx-tools<0.9.0,>=0.8.0->checkov==3.4.11)
+  Downloading uritools-7.0.1-py3-none-any.whl.metadata (5.1 kB)
+Collecting xmltodict (from spdx-tools<0.9.0,>=0.8.0->checkov==3.4.11)
+  Downloading xmltodict-1.0.4-py3-none-any.whl.metadata (14 kB)
+Collecting pycparser (from cffi>=1.5.0->pycares<5,>=4.9.0->aiodns<4.0.0,>=3.0.0->checkov==3.4.11)
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4->policy-sentry<0.14,>=0.13.0->cloudsplaining<0.8.0,>=0.7.0->checkov==3.4.11)
+  Downloading soupsieve-4.1.3-py3-none-any.whl.metadata (4.4 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->cloudsplaining<0.8.0,>=0.7.0->checkov==3.4.11)
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting pyparsing<4,>=2.1.0 (from rdflib->spdx-tools<0.9.0,>=0.8.0->checkov==3.4.11)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Downloading checkov-3.4.11-py3-none-any.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 46.0 MB/s  0:00:00
+Downloading asteval-1.0.6-py3-none-any.whl (22 kB)
+Downloading bc_detect_secrets-1.5.55-py3-none-any.whl (129 kB)
+Downloading bc_jsonpath_ng-1.6.1-py3-none-any.whl (29 kB)
+Downloading bc_python_hcl2-0.4.5-py3-none-any.whl (15 kB)
+Downloading boto3-1.35.49-py3-none-any.whl (139 kB)
+Downloading dpath-2.1.3-py3-none-any.whl (17 kB)
+Downloading pycep_parser-0.5.1-py3-none-any.whl (23 kB)
+Downloading aiodns-3.6.1-py3-none-any.whl (8.0 kB)
+Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 233.2 MB/s  0:00:00
+Downloading aiomultiprocess-0.9.1-py3-none-any.whl (17 kB)
+Downloading argcomplete-3.8.0-py3-none-any.whl (45 kB)
+Downloading botocore-1.35.99-py3-none-any.whl (13.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.3/13.3 MB 236.0 MB/s  0:00:00
+Downloading cachetools-5.5.2-py3-none-any.whl (10 kB)
+Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading cloudsplaining-0.7.0-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 228.6 MB/s  0:00:00
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading configargparse-1.10.2-py3-none-any.whl (49 kB)
+Downloading cyclonedx_python_lib-11.13.0-py3-none-any.whl (539 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 539.8/539.8 kB 142.2 MB/s  0:00:00
+Downloading docker-7.2.0-py3-none-any.whl (148 kB)
+Downloading dockerfile_parse-2.0.1-py2.py3-none-any.whl (14 kB)
+Downloading ecdsa-0.19.2-py2.py3-none-any.whl (150 kB)
+Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+Downloading importlib_metadata-7.2.1-py3-none-any.whl (25 kB)
+Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Downloading junit_xml-1.9-py2.py3-none-any.whl (7.1 kB)
+Downloading license_expression-30.4.4-py3-none-any.whl (120 kB)
+Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+Downloading networkx-2.6.3-py3-none-any.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 291.6 MB/s  0:00:00
+Downloading packageurl_python-0.13.4-py3-none-any.whl (26 kB)
+Downloading packaging-23.2-py3-none-any.whl (53 kB)
+Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+Downloading policy_sentry-0.13.2-py3-none-any.whl (966 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 966.6/966.6 kB 119.6 MB/s  0:00:00
+Downloading prettytable-3.19.0-py3-none-any.whl (37 kB)
+Downloading py_serializable-2.2.0-py3-none-any.whl (23 kB)
+Downloading defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+Downloading pycares-4.11.0-cp312-cp312-manylinux_2_28_x86_64.whl (641 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 641.1/641.1 kB 65.9 MB/s  0:00:00
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 248.2 MB/s  0:00:00
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 269.2 MB/s  0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading rustworkx-0.18.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 131.8 MB/s  0:00:00
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 345.1 MB/s  0:00:00
+Downloading s3transfer-0.10.4-py3-none-any.whl (83 kB)
+Downloading schema-0.7.5-py2.py3-none-any.whl (17 kB)
+Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+Downloading spdx_tools-0.8.5-py3-none-any.whl (286 kB)
+Downloading tabulate-0.9.0-py3-none-any.whl (35 kB)
+Downloading termcolor-2.3.0-py3-none-any.whl (6.9 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading boolean_py-5.0-py3-none-any.whl (26 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Downloading contextlib2-21.6.0-py2.py3-none-any.whl (13 kB)
+Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading lark-1.3.1-py3-none-any.whl (113 kB)
+Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading regex-2026.11.25-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (820 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 820.5/820.5 kB 126.2 MB/s  0:00:00
+Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading wcwidth-0.9.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (822 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 822.7/822.7 kB 247.0 MB/s  0:00:00
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading beartype-0.23.1-py3-none-any.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 302.2 MB/s  0:00:00
+Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+Downloading soupsieve-4.1.3-py3-none-any.whl (59 kB)
+Downloading cached_property-2.0.1-py3-none-any.whl (7.4 kB)
+Downloading click_option_group-0.5.10-py3-none-any.whl (11 kB)
+Downloading decorator-5.3.2-py3-none-any.whl (11 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+Downloading orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (130 kB)
+Downloading ply-3.11-py2.py3-none-any.whl (49 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Downloading rdflib-7.6.0-py3-none-any.whl (615 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 615.4/615.4 kB 138.2 MB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+Downloading unidiff-1.0.1-py3-none-any.whl (18 kB)
+Downloading uritools-7.0.1-py3-none-any.whl (12 kB)
+Downloading xmltodict-1.0.4-py3-none-any.whl (13 kB)
+Installing collected packages: sortedcontainers, ply, boolean.py, zipp, xmltodict, wcwidth, urllib3, uritools, unidiff, typing-extensions, tqdm, termcolor, tabulate, soupsieve, smmap, six, semantic_version, rpds-py, regex, pyyaml, pyparsing, pycparser, propcache, platformdirs, packaging, packageurl-python, orjson, numpy, networkx, multidict, MarkupSafe, markdown, license-expression, lark, jmespath, idna, frozenlist, dpath, dockerfile-parse, defusedxml, decorator, contextlib2, configargparse, colorama, click, charset-normalizer, certifi, cachetools, cached-property, beartype, attrs, asteval, argcomplete, annotated-types, aiomultiprocess, aiohappyeyeballs, yarl, typing-inspection, schema, rustworkx, requests, referencing, rdflib, python-dateutil, pydantic-core, pycep-parser, py-serializable, prettytable, junit-xml, jinja2, importlib-metadata, gitdb, ecdsa, click-option-group, cffi, beautifulsoup4, bc-python-hcl2, bc-jsonpath-ng, aiosignal, spdx-tools, pydantic, pycares, policy-sentry, jsonschema-specifications, gitpython, docker, cyclonedx-python-lib, botocore, bc-detect-secrets, aiohttp, s3transfer, jsonschema, aiodns, boto3, cloudsplaining, checkov
+
+Successfully installed MarkupSafe-3.0.4 aiodns-3.6.1 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiomultiprocess-0.9.1 aiosignal-1.4.0 annotated-types-0.8.0 argcomplete-3.8.0 asteval-1.0.6 attrs-26.1.0 bc-detect-secrets-1.5.55 bc-jsonpath-ng-1.6.1 bc-python-hcl2-0.4.5 beartype-0.23.1 beautifulsoup4-4.15.0 boolean.py-5.0 boto3-1.35.49 botocore-1.35.99 cached-property-2.0.1 cachetools-5.5.2 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 checkov-3.4.11 click-8.5.1 click-option-group-0.5.10 cloudsplaining-0.7.0 colorama-0.4.6 configargparse-1.10.2 contextlib2-21.6.0 cyclonedx-python-lib-11.13.0 decorator-5.3.2 defusedxml-0.7.1 docker-7.2.0 dockerfile-parse-2.0.1 dpath-2.1.3 ecdsa-0.19.2 frozenlist-1.8.0 gitdb-4.0.12 gitpython-3.2.1 idna-3.20 importlib-metadata-7.2.1 jinja2-3.1.6 jmespath-1.1.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 junit-xml-1.9 lark-1.3.1 license-expression-30.4.4 markdown-3.11.4 multidict-7.2.1 networkx-2.6.3 numpy-2.5.5 orjson-3.13.0 packageurl-python-0.13.4 packaging-23.2 platformdirs-4.14.9 ply-3.11 policy-sentry-0.13.2 prettytable-3.19.0 propcache-0.5.4 py-serializable-2.2.0 pycares-4.11.0 pycep-parser-0.5.1 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pyparsing-3.3.3 python-dateutil-2.9.0.post0 pyyaml-6.0.4 rdflib-7.6.0 referencing-0.37.0 regex-2026.11.25 requests-2.34.2 rpds-py-2026.9.1 rustworkx-0.18.1 s3transfer-0.10.4 schema-0.7.5 semantic_version-2.10.0 six-1.17.0 smmap-5.0.3 sortedcontainers-2.4.0 soupsieve-4.1.3 spdx-tools-0.8.5 tabulate-0.9.0 termcolor-2.3.0 tqdm-4.70.1 typing-extensions-4.16.0 typing-inspection-0.4.5 unidiff-1.0.1 uritools-7.0.1 urllib3-2.8.0 wcwidth-0.9.5 xmltodict-1.0.4 yarl-1.25.1 zipp-4.1.2
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.4.11 
+
+terraform scan results:
+
+Passed checks: 28, Failed checks: 4, Skipped checks: 0
+
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_security_group.api
+	File: /main.tf:15-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+Check: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.api
+	File: /main.tf:15-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: aws_security_group.api
+	File: /main.tf:15-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+Check: CKV_AWS_382: "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.api
+	File: /main.tf:15-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-382
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: aws_security_group.api
+	File: /main.tf:15-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+Check: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	PASSED for resource: aws_security_group.api
+	File: /main.tf:15-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_vpc_security_group_ingress_rule.api_desde_alb
+	File: /main.tf:21-28
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2
+Check: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_vpc_security_group_ingress_rule.api_desde_alb
+	File: /main.tf:21-28
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-group-does-not-allow-all-traffic-on-all-ports
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: aws_vpc_security_group_ingress_rule.api_desde_alb
+	File: /main.tf:21-28
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: aws_vpc_security_group_ingress_rule.api_desde_alb
+	File: /main.tf:21-28
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31
+Check: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	PASSED for resource: aws_vpc_security_group_ingress_rule.api_desde_alb
+	File: /main.tf:21-28
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80
+Check: CKV_AWS_33: "Ensure KMS key policy does not contain wildcard (*) principal"
+	PASSED for resource: aws_kms_key.reportes
+	File: /main.tf:30-34
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-kms-key-policy-does-not-contain-wildcard-principal
+Check: CKV_AWS_7: "Ensure rotation for customer created CMKs is enabled"
+	PASSED for resource: aws_kms_key.reportes
+	File: /main.tf:30-34
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8
+Check: CKV_AWS_227: "Ensure KMS key is enabled"
+	PASSED for resource: aws_kms_key.reportes
+	File: /main.tf:30-34
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-key-management-service-kms-key-is-enabled
+Check: CKV_AWS_93: "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)"
+	PASSED for resource: aws_s3_bucket.reportes
+	File: /main.tf:36-38
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-24
+Check: CKV_AWS_53: "Ensure S3 bucket has block public ACLS enabled"
+	PASSED for resource: aws_s3_bucket_public_access_block.reportes
+	File: /main.tf:40-46
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-19
+Check: CKV_AWS_54: "Ensure S3 bucket has block public policy enabled"
+	PASSED for resource: aws_s3_bucket_public_access_block.reportes
+	File: /main.tf:40-46
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-20
+Check: CKV_AWS_55: "Ensure S3 bucket has ignore public ACLs enabled"
+	PASSED for resource: aws_s3_bucket_public_access_block.reportes
+	File: /main.tf:40-46
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-21
+Check: CKV_AWS_56: "Ensure S3 bucket has 'restrict_public_buckets' enabled"
+	PASSED for resource: aws_s3_bucket_public_access_block.reportes
+	File: /main.tf:40-46
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-22
+Check: CKV_AWS_300: "Ensure S3 lifecycle configuration sets period for aborting failed uploads"
+	PASSED for resource: aws_s3_bucket_lifecycle_configuration.reportes
+	File: /main.tf:63-73
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-300
+Check: CKV_AWS_57: "S3 Bucket has an ACL defined which allows public WRITE access."
+	PASSED for resource: aws_s3_bucket.reportes
+	File: /main.tf:36-38
+2026-11-28 01:41:28,047 [MainThread  ] [ERROR]  
+An error occurred while writing json results to file: reportes/
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/checkov/common/runners/runner_registry.py", line 290, in save_output_to_file
+    file_path.write_text(data)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: 'reportes'
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-2-acl-write-permissions-everyone
+Check: CKV2_AWS_64: "Ensure KMS key Policy is defined"
+	PASSED for resource: aws_kms_key.reportes
+	File: /main.tf:30-34
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-64
+Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+	PASSED for resource: aws_s3_bucket.reportes
+	File: /main.tf:36-38
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning
+Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+	PASSED for resource: aws_s3_bucket.reportes
+	File: /main.tf:36-38
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61
+Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
+	PASSED for resource: aws_s3_bucket.reportes
+	File: /main.tf:36-38
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	PASSED for resource: aws_s3_bucket.reportes
+	File: /main.tf:36-38
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default
+Check: CKV2_AWS_6: "Ensure that S3 bucket has a Public Access block"
+	PASSED for resource: aws_s3_bucket.reportes
+	File: /main.tf:36-38
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/s3-bucket-should-have-public-access-blocks-defaults-to-false-if-the-public-access-block-is-not-attached
+Check: CKV_AWS_19: "Ensure all data stored in the S3 bucket is securely encrypted at rest"
+	PASSED for resource: aws_s3_bucket.reportes
+	File: /main.tf:36-38
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-14-data-encrypted-at-rest
+Check: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+	FAILED for resource: aws_security_group.api
+	File: /main.tf:15-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis
+Check: CKV2_AWS_62: "Ensure S3 buckets should have event notifications enabled"
+	FAILED for resource: aws_s3_bucket.reportes
+	File: /main.tf:36-38
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62
+Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+	FAILED for resource: aws_s3_bucket.reportes
+	File: /main.tf:36-38
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging
+Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+	FAILED for resource: aws_s3_bucket.reportes
+	File: /main.tf:36-38
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled
+
+##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: politicas-iac
+  path: reportes/
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+With the provided path, there will be 2 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: politicas-iac.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 16782
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is 331ab2d548d017916b8c3f196fdc19801dc402296b7d7d4b95054b108c8fa4a4
+Finalizing artifact upload
+Artifact politicas-iac successfully finalized. Artifact ID 15243020863
+Artifact politicas-iac has been successfully uploaded! Final size is 16782 bytes. Artifact ID is 15243020863
+Artifact download URL: https://github.com/abarahonat/api-recursos-segura/actions/runs/46094323496/artifacts/15243020863
+Post job cleanup.
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/664c6880-2f95-40d4-8331-b70bbf57f02d' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/api-recursos-segura/api-recursos-segura
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes

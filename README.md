@@ -72,6 +72,13 @@ python scripts/sbom_buscar.py evidencias/sbom/sbom.cdx.json starlette
 
 Trivy y ZAP Baseline se ejecutan en el job `contenedor` del pipeline (requieren Docker).
 
+## Evidencias
+
+- `evidencias/ci/ejecuciones.md`: ejecución bloqueada (`fd3c542`) y aprobadas (`b235bfc`, `1c0301b`), con enlaces y registros.
+- `evidencias/sast`, `sca`, `sbom`, `dast`, `iac`, `opa`, `pruebas`, `contenedor`: reportes generados.
+- `docs/riesgos_y_requisitos.md`: amenazas y requisitos verificables (ASVS 5.0.0).
+- `infra/lab_inseguro/`: condición insegura de IaC usada para la demostración con Checkov (no se aprovisiona).
+
 ## Puertas de seguridad del pipeline
 
 | Puerta | Bloquea (falla el job) | Solo advierte (`::warning`) |

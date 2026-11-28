@@ -1,0 +1,19 @@
+$ python scripts/traza_solicitud.py http://127.0.0.1:8000 evidencias/dast/trazas.jsonl
+
+Solicitud: GET /recursos/1 (ana) -> HTTP 200  X-Request-ID=dfab8a5eb069  trace_id=0xd0b024546f55dd5f6914b2952f01e778
+└─ GET /recursos/{recurso_id}  (3.32 ms)  {'http.route': '/recursos/{recurso_id}', 'http.status_code': 200}
+   └─ auth.validar_token  (0.24 ms)  {'auth.resultado': 'valido', 'enduser.id': 1, 'enduser.role': 'empleado'}
+   └─ db.obtener_recurso  (0.12 ms)  {}
+   └─ authz.verificar_propietario  (0.01 ms)  {'authz.recurso_id': 1, 'authz.decision': 'permitir'}
+   └─ GET /recursos/{recurso_id} http send  (0.03 ms)  {'http.status_code': 200}
+   └─ GET /recursos/{recurso_id} http send  (0.01 ms)  {}
+   └─ GET /recursos/{recurso_id} http send  (0.01 ms)  {}
+
+Solicitud: GET /recursos/3 (ana) -> HTTP 404  X-Request-ID=c00a756691cd  trace_id=0xa42a11b0f98681fe1828935f25044528
+└─ GET /recursos/{recurso_id}  (3.65 ms)  {'http.route': '/recursos/{recurso_id}', 'http.status_code': 404}
+   └─ auth.validar_token  (0.22 ms)  {'auth.resultado': 'valido', 'enduser.id': 1, 'enduser.role': 'empleado'}
+   └─ db.obtener_recurso  (0.09 ms)  {}
+   └─ authz.verificar_propietario  (0.81 ms)  {'authz.recurso_id': 3, 'authz.decision': 'denegar'}
+   └─ GET /recursos/{recurso_id} http send  (0.03 ms)  {'http.status_code': 404}
+   └─ GET /recursos/{recurso_id} http send  (0.01 ms)  {}
+   └─ GET /recursos/{recurso_id} http send  (0.01 ms)  {}

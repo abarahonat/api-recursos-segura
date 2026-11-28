@@ -1,0 +1,17 @@
+$ opa test security/opa -v
+security/opa/politicas_test.rego:24:
+data.ci.politicas_test.test_user_root_es_denegado: PASS (3.918836ms)
+security/opa/politicas_test.rego:44:
+data.ci.politicas_test.test_etiqueta_sin_digest_solo_advierte: PASS (3.936669ms)
+security/opa/politicas_test.rego:15:
+data.ci.politicas_test.test_configuracion_segura_es_permitida: PASS (331.232µs)
+security/opa/politicas_test.rego:29:
+data.ci.politicas_test.test_imagen_latest_es_denegada: PASS (398.009µs)
+security/opa/politicas_test.rego:19:
+data.ci.politicas_test.test_contenedor_sin_user_es_denegado: PASS (628.723µs)
+security/opa/politicas_test.rego:34:
+data.ci.politicas_test.test_dependencia_sin_hash_es_denegada: PASS (956.777µs)
+security/opa/politicas_test.rego:39:
+data.ci.politicas_test.test_dependencia_sin_version_es_denegada: PASS (830.374µs)
+--------------------------------------------------------------------------------
+PASS: 7/7

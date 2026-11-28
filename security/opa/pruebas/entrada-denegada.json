@@ -1,0 +1,41 @@
+{
+ "dockerfile": {
+  "imagenes_base": [
+   "python:3.12"
+  ],
+  "healthcheck": false,
+  "add_remotos": []
+ },
+ "dependencias": [
+  {
+   "nombre": "fastapi",
+   "fijada": false,
+   "hashes": []
+  },
+  {
+   "nombre": "uvicorn",
+   "fijada": false,
+   "hashes": []
+  },
+  {
+   "nombre": "pyjwt",
+   "fijada": false,
+   "hashes": []
+  },
+  {
+   "nombre": "argon2-cffi",
+   "fijada": false,
+   "hashes": []
+  },
+  {
+   "nombre": "opentelemetry-sdk",
+   "fijada": false,
+   "hashes": []
+  },
+  {
+   "nombre": "opentelemetry-instrumentation-fastapi",
+   "fijada": false,
+   "hashes": []
+  }
+ ]
+}

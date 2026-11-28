@@ -1,0 +1,870 @@
+﻿2026-11-28T01:35:44.0268688Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {26ba00cd-afe2-47a2-8fd0-9ec250b56402}
+Region: us-east-1
+Cloud: AWS
+##[endgroup]
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261122.23.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Complete job name: Puerta 1 · pruebas de seguridad
+##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+with:
+  persist-credentials: false
+  repository: abarahonat/api-recursos-segura
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+##[endgroup]
+Syncing repository: abarahonat/api-recursos-segura
+##[group]Getting Git version info
+Working directory is '/home/runner/work/api-recursos-segura/api-recursos-segura'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/7987e813-688a-4732-bf26-a335185f1df4' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/api-recursos-segura/api-recursos-segura
+Deleting the contents of '/home/runner/work/api-recursos-segura/api-recursos-segura'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/api-recursos-segura/api-recursos-segura
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/api-recursos-segura/api-recursos-segura/.git/
+[command]/usr/bin/git remote add origin https://github.com/abarahonat/api-recursos-segura
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-684d242d-130d-4e8f-a5c2-33ef437b85ce.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git.path /home/runner/work/_temp/git-credentials-684d242d-130d-4e8f-a5c2-33ef437b85ce.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-684d242d-130d-4e8f-a5c2-33ef437b85ce.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-684d242d-130d-4e8f-a5c2-33ef437b85ce.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-684d242d-130d-4e8f-a5c2-33ef437b85ce.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fd3c542b69e2418b5339eff8247bae3059bd36cd:refs/remotes/origin/main
+From https://github.com/abarahonat/api-recursos-segura
+ * [new ref]         fd3c542b69e2418b5339eff8247bae3059bd36cd -> origin/main
+[command]/usr/bin/git branch --list --remote origin/main
+  origin/main
+[command]/usr/bin/git rev-parse refs/remotes/origin/main
+fd3c542b69e2418b5339eff8247bae3059bd36cd
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+fd3c542b69e2418b5339eff8247bae3059bd36cd
+##[group]Removing auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git.path
+includeif.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git.path
+/home/runner/work/_temp/git-credentials-684d242d-130d-4e8f-a5c2-33ef437b85ce.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-684d242d\-130d\-4e8f\-a5c2\-33ef437b85ce\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-684d242d-130d-4e8f-a5c2-33ef437b85ce.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/api-recursos-segura/api-recursos-segura/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-684d242d\-130d\-4e8f\-a5c2\-33ef437b85ce\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-684d242d-130d-4e8f-a5c2-33ef437b85ce.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-684d242d\-130d\-4e8f\-a5c2\-33ef437b85ce\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-684d242d-130d-4e8f-a5c2-33ef437b85ce.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-684d242d\-130d\-4e8f\-a5c2\-33ef437b85ce\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-684d242d-130d-4e8f-a5c2-33ef437b85ce.config'
+##[endgroup]
+##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+with:
+  python-version: 3.12
+  check-latest: false
+  token: ***
+  mirror: https://raw.githubusercontent.com/actions/python-versions/main
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+##[endgroup]
+##[group]Installed versions
+Successfully set up CPython (3.12.16)
+##[endgroup]
+##[group]Run pip install -r requirements.txt -r requirements-dev.txt
+[36;1mpip install -r requirements.txt -r requirements-dev.txt[0m
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+Collecting fastapi (from -r requirements.txt (line 2))
+  Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn (from -r requirements.txt (line 3))
+  Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting pyjwt (from -r requirements.txt (line 4))
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting argon2-cffi (from -r requirements.txt (line 5))
+  Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting opentelemetry-sdk (from -r requirements.txt (line 6))
+  Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting opentelemetry-instrumentation-fastapi (from -r requirements.txt (line 7))
+  Downloading opentelemetry_instrumentation_fastapi-0.66b2-py3-none-any.whl.metadata (2.2 kB)
+Collecting pytest (from -r requirements-dev.txt (line 1))
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pytest-cov (from -r requirements-dev.txt (line 2))
+  Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+Collecting httpx (from -r requirements-dev.txt (line 3))
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting starlette>=1.6.0 (from fastapi->-r requirements.txt (line 2))
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting anyio>=4.1.0 (from fastapi->-r requirements.txt (line 2))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting pydantic>=2.9.0 (from fastapi->-r requirements.txt (line 2))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting typing-extensions>=4.8.0 (from fastapi->-r requirements.txt (line 2))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi->-r requirements.txt (line 2))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi->-r requirements.txt (line 2))
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi->-r requirements.txt (line 2))
+  Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+Collecting click>=7.0 (from uvicorn->-r requirements.txt (line 3))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting h11>=0.8 (from uvicorn->-r requirements.txt (line 3))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting argon2-cffi-bindings (from argon2-cffi->-r requirements.txt (line 5))
+  Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+Collecting opentelemetry-semantic-conventions==0.66b2 (from opentelemetry-sdk->-r requirements.txt (line 6))
+  Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl.metadata (2.4 kB)
+Collecting opentelemetry-instrumentation-asgi==0.66b2 (from opentelemetry-instrumentation-fastapi->-r requirements.txt (line 7))
+  Downloading opentelemetry_instrumentation_asgi-0.66b2-py3-none-any.whl.metadata (2.0 kB)
+Collecting opentelemetry-instrumentation==0.66b2 (from opentelemetry-instrumentation-fastapi->-r requirements.txt (line 7))
+  Downloading opentelemetry_instrumentation-0.66b2-py3-none-any.whl.metadata (7.2 kB)
+Collecting opentelemetry-util-http==0.66b2 (from opentelemetry-instrumentation-fastapi->-r requirements.txt (line 7))
+  Downloading opentelemetry_util_http-0.66b2-py3-none-any.whl.metadata (2.6 kB)
+Collecting packaging>=18.0 (from opentelemetry-instrumentation==0.66b2->opentelemetry-instrumentation-fastapi->-r requirements.txt (line 7))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting wrapt<3.0.0,>=1.0.0 (from opentelemetry-instrumentation==0.66b2->opentelemetry-instrumentation-fastapi->-r requirements.txt (line 7))
+  Downloading wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting asgiref~=3.0 (from opentelemetry-instrumentation-asgi==0.66b2->opentelemetry-instrumentation-fastapi->-r requirements.txt (line 7))
+  Downloading asgiref-3.13.0-py3-none-any.whl.metadata (12 kB)
+Collecting iniconfig>=2 (from pytest->-r requirements-dev.txt (line 1))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting pluggy<2,>=1.6 (from pytest->-r requirements-dev.txt (line 1))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest->-r requirements-dev.txt (line 1))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting coverage>=7.10.6 (from coverage[toml]>=7.10.6->pytest-cov->-r requirements-dev.txt (line 2))
+  Downloading coverage-7.17.5-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+Collecting certifi (from httpx->-r requirements-dev.txt (line 3))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx->-r requirements-dev.txt (line 3))
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx->-r requirements-dev.txt (line 3))
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi->-r requirements.txt (line 2))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi->-r requirements.txt (line 2))
+  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting cffi>=1.0.1 (from argon2-cffi-bindings->argon2-cffi->-r requirements.txt (line 5))
+  Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=1.0.1->argon2-cffi-bindings->argon2-cffi->-r requirements.txt (line 5))
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl (141 kB)
+Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl (206 kB)
+Downloading opentelemetry_instrumentation_fastapi-0.66b2-py3-none-any.whl (14 kB)
+Downloading opentelemetry_instrumentation-0.66b2-py3-none-any.whl (36 kB)
+Downloading opentelemetry_instrumentation_asgi-0.66b2-py3-none-any.whl (15 kB)
+Downloading opentelemetry_util_http-0.66b2-py3-none-any.whl (8.4 kB)
+Downloading asgiref-3.13.0-py3-none-any.whl (27 kB)
+Downloading wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (250 kB)
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading coverage-7.17.5-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (265 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 64.0 MB/s  0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 202.4 MB/s  0:00:00
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: wrapt, typing-extensions, pyjwt, pygments, pycparser, pluggy, packaging, opentelemetry-util-http, iniconfig, idna, h11, coverage, click, certifi, asgiref, annotated-types, annotated-doc, uvicorn, typing-inspection, pytest, pydantic-core, opentelemetry-api, httpcore, cffi, anyio, starlette, pytest-cov, pydantic, opentelemetry-semantic-conventions, httpx, argon2-cffi-bindings, opentelemetry-sdk, opentelemetry-instrumentation, fastapi, argon2-cffi, opentelemetry-instrumentation-asgi, opentelemetry-instrumentation-fastapi
+
+Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 asgiref-3.13.0 certifi-2026.11.20 cffi-2.1.1 click-8.5.1 coverage-7.17.5 fastapi-0.165.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.20 iniconfig-2.3.1 opentelemetry-api-1.45.2 opentelemetry-instrumentation-0.66b2 opentelemetry-instrumentation-asgi-0.66b2 opentelemetry-instrumentation-fastapi-0.66b2 opentelemetry-sdk-1.45.2 opentelemetry-semantic-conventions-0.66b2 opentelemetry-util-http-0.66b2 packaging-26.4 pluggy-1.7.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pyjwt-2.15.1 pytest-9.2.0 pytest-cov-7.1.0 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0 wrapt-2.5.2
+##[group]Run mkdir -p reportes
+[36;1mmkdir -p reportes[0m
+[36;1mpython -m pytest -v --junitxml=reportes/pytest.xml --cov=app --cov-report=term --cov-report=xml:reportes/cobertura.xml[0m
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/api-recursos-segura/api-recursos-segura
+configfile: pytest.ini
+testpaths: tests/seguridad
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 32 items
+
+tests/seguridad/test_controles.py::test_p1_acceso_legitimo_recurso_propio FAILED [  3%]
+tests/seguridad/test_controles.py::test_p2_denegacion_recurso_ajeno[3] FAILED [  6%]
+tests/seguridad/test_controles.py::test_p2_denegacion_recurso_ajeno[4] FAILED [  9%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[sin_token-None] PASSED [ 12%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[esquema_incorrecto-Basic YW5hOmxhYg==] PASSED [ 15%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[token_malformado-*** PASSED [ 18%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[firma_con_otra_clave-cabecera3] PASSED [ 21%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[alg_none-cabecera4] PASSED [ 25%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[expirado-cabecera5] PASSED [ 28%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[audiencia_incorrecta-cabecera6] PASSED [ 31%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[emisor_incorrecto-cabecera7] PASSED [ 34%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[sin_exp-cabecera8] PASSED [ 37%]
+tests/seguridad/test_controles.py::test_p3b_login_con_credenciales_invalidas_es_generico PASSED [ 40%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo0-propietario_id] PASSED [ 43%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo1-estado] PASSED [ 46%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo2-monto] PASSED [ 50%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo3-monto] PASSED [ 53%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo4-titulo] PASSED [ 56%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo5-titulo] PASSED [ 59%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo6-titulo] PASSED [ 62%]
+tests/seguridad/test_controles.py::test_p4b_creacion_valida_asigna_propietario_del_token FAILED [ 65%]
+tests/seguridad/test_controles.py::test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[x' OR '1'='1' --] FAILED [ 68%]
+tests/seguridad/test_controles.py::test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[%] FAILED [ 71%]
+tests/seguridad/test_controles.py::test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[_] FAILED [ 75%]
+tests/seguridad/test_controles.py::test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[' UNION SELECT * FROM usuarios --] FAILED [ 78%]
+tests/seguridad/test_controles.py::test_p4d_busqueda_legitima PASSED     [ 81%]
+tests/seguridad/test_controles.py::test_p5_empleado_no_puede_aprobar PASSED [ 84%]
+tests/seguridad/test_controles.py::test_p5b_supervisor_no_aprueba_su_propia_solicitud PASSED [ 87%]
+tests/seguridad/test_controles.py::test_p5c_supervisor_aprueba_solicitud_ajena_una_sola_vez PASSED [ 90%]
+tests/seguridad/test_controles.py::test_p5d_supervisor_puede_consultar_para_aprobar PASSED [ 93%]
+tests/seguridad/test_controles.py::test_cabeceras_de_seguridad PASSED    [ 96%]
+tests/seguridad/test_controles.py::test_configuracion_sin_secreto_no_arranca PASSED [100%]
+
+=================================== FAILURES ===================================
+____________________ test_p1_acceso_legitimo_recurso_propio ____________________
+
+client = <starlette.testclient.TestClient object at 0x7f3797069fa0>
+
+    def test_p1_acceso_legitimo_recurso_propio(client):
+        """Entrada: ana autenticada solicita GET /recursos/1 (propio). Esperado: 200 con su recurso
+        y sin campos internos (propietario_id)."""
+        r = client.get("/recursos/1", headers=token(client, "ana"))
+        assert r.status_code == 200
+        assert r.json()["titulo"] == "Licencia de software de diseño"
+>       assert "propietario_id" not in r.json()
+E       AssertionError: assert 'propietario_id' not in {'id': 1, 'propietario_id': 1, 'titulo': 'Licencia de software de diseño', 'descripcion': 'Renovación anual para el área de mercadeo', ...}
+E        +  where {'id': 1, 'propietario_id': 1, 'titulo': 'Licencia de software de diseño', 'descripcion': 'Renovación anual para el área de mercadeo', ...} = json()
+E        +    where json = <Response [200 OK]>.json
+
+tests/seguridad/test_controles.py:21: AssertionError
+_____________________ test_p2_denegacion_recurso_ajeno[3] ______________________
+
+client = <starlette.testclient.TestClient object at 0x7f3797098d10>
+recurso_ajeno = 3
+
+    @pytest.mark.parametrize("recurso_ajeno", [3, 4])
+    def test_p2_denegacion_recurso_ajeno(client, recurso_ajeno):
+        """Entrada: ana solicita recursos de bruno (3) y de carla (4) cambiando el identificador.
+        Esperado: 404 idéntico al de un recurso inexistente, sin datos del recurso."""
+        h = token(client, "ana")
+        r = client.get(f"/recursos/{recurso_ajeno}", headers=h)
+        inexistente = client.get("/recursos/999", headers=h)
+>       assert r.status_code == 404 and r.json() == inexistente.json() == {"detail": "Recurso no encontrado"}
+E       assert (200 == 404)
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/seguridad/test_controles.py:32: AssertionError
+_____________________ test_p2_denegacion_recurso_ajeno[4] ______________________
+
+client = <starlette.testclient.TestClient object at 0x7f379709dfa0>
+recurso_ajeno = 4
+
+    @pytest.mark.parametrize("recurso_ajeno", [3, 4])
+    def test_p2_denegacion_recurso_ajeno(client, recurso_ajeno):
+        """Entrada: ana solicita recursos de bruno (3) y de carla (4) cambiando el identificador.
+        Esperado: 404 idéntico al de un recurso inexistente, sin datos del recurso."""
+        h = token(client, "ana")
+        r = client.get(f"/recursos/{recurso_ajeno}", headers=h)
+        inexistente = client.get("/recursos/999", headers=h)
+>       assert r.status_code == 404 and r.json() == inexistente.json() == {"detail": "Recurso no encontrado"}
+E       assert (200 == 404)
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/seguridad/test_controles.py:32: AssertionError
+____________ test_p4b_creacion_valida_asigna_propietario_del_token _____________
+
+client = <starlette.testclient.TestClient object at 0x7f37970e0d40>
+
+    def test_p4b_creacion_valida_asigna_propietario_del_token(client):
+        """Entrada: POST /recursos válido de bruno. Esperado: 201, estado pendiente y visible solo para bruno."""
+        r = client.post("/recursos", json={"titulo": "Teclado ergonómico", "descripcion": "Reemplazo", "monto": 350.5},
+                        headers=token(client, "bruno"))
+        assert r.status_code == 201 and r.json()["estado"] == "pendiente"
+>       assert client.get(f"/recursos/{r.json()['id']}", headers=token(client, "ana")).status_code == 404
+E       AssertionError: assert 200 == 404
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = get('/recursos/5', headers={'Authorization': '***'})
+E        +      where get = <starlette.testclient.TestClient object at 0x7f37970e0d40>.get
+E        +      and   {'Authorization': '***'} = token(<starlette.testclient.TestClient object at 0x7f37970e0d40>, 'ana')
+
+tests/seguridad/test_controles.py:102: AssertionError
+_ test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[x' OR '1'='1' --] _
+
+client = <starlette.testclient.TestClient object at 0x7f3796f78aa0>
+q = "x' OR '1'='1' --"
+
+    @pytest.mark.parametrize("q", ["x' OR '1'='1' --", "%", "_", "' UNION SELECT * FROM usuarios --"])
+    def test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta(client, q):
+        """Entrada: GET /recursos/buscar con cargas SQL y comodines. Esperado: 200 y lista vacía
+        (ana no tiene recursos con ese texto literal); nunca recursos ajenos."""
+        r = client.get("/recursos/buscar", params={"q": q}, headers=token(client, "ana"))
+>       assert r.status_code == 200 and r.json() == []
+E       AssertionError: assert (200 == 200 and [{'id': 1, 'p...nterno', ...}] == []
+E        +  where 200 = <Response [200 OK]>.status_code
+E         
+E         Left contains 4 more items, first extra item: {'id': 1, 'propietario_id': 1, 'titulo': 'Licencia de software de diseño', 'descripcion': 'Renovación anual para el área de mercadeo', ...}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     {
+E         +         'id': 1,
+E         +         'propietario_id': 1,
+E         +         'titulo': 'Licencia de software de diseño',
+E         +         'descripcion': 'Renovación anual para el área de mercadeo',
+E         +         'monto': 1200,
+E         +         'estado': 'pendiente',
+E         +         'aprobado_por': None,
+E         +     },
+E         +     {
+E         +         'id': 2,
+E         +         'propietario_id': 1,
+E         +         'titulo': 'Viáticos capacitación',
+E         +         'descripcion': 'Taller de seguridad en Antigua Guatemala',
+E         +         'monto': 850,
+E         +         'estado': 'pendiente',
+E         +         'aprobado_por': None,
+E         +     },
+E         +     {
+E         +         'id': 3,
+E         +         'propietario_id': 2,
+E         +         'titulo': 'Monitor 27 pulgadas',
+E         +         'descripcion': 'Reemplazo de equipo dañado',
+E         +         'monto': 2300,
+E         +         'estado': 'pendiente',
+E         +         'aprobado_por': None,
+E         +     },
+E         +     {
+E         +         'id': 4,
+E         +         'propietario_id': 3,
+E         +         'titulo': 'Servidor de pruebas',
+E         +         'descripcion': 'Ampliación del laboratorio interno',
+E         +         'monto': 9800,
+E         +         'estado': 'pendiente',
+E         +         'aprobado_por': None,
+E         +     },
+E         + ])
+
+tests/seguridad/test_controles.py:110: AssertionError
+________ test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[%] _________
+
+client = <starlette.testclient.TestClient object at 0x7f3796f7ef30>, q = '%'
+
+    @pytest.mark.parametrize("q", ["x' OR '1'='1' --", "%", "_", "' UNION SELECT * FROM usuarios --"])
+    def test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta(client, q):
+        """Entrada: GET /recursos/buscar con cargas SQL y comodines. Esperado: 200 y lista vacía
+        (ana no tiene recursos con ese texto literal); nunca recursos ajenos."""
+        r = client.get("/recursos/buscar", params={"q": q}, headers=token(client, "ana"))
+>       assert r.status_code == 200 and r.json() == []
+E       AssertionError: assert (200 == 200 and [{'id': 1, 'p...temala', ...}] == []
+E        +  where 200 = <Response [200 OK]>.status_code
+E         
+E         Left contains 2 more items, first extra item: {'id': 1, 'propietario_id': 1, 'titulo': 'Licencia de software de diseño', 'descripcion': 'Renovación anual para el área de mercadeo', ...}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     {
+E         +         'id': 1,
+E         +         'propietario_id': 1,
+E         +         'titulo': 'Licencia de software de diseño',
+E         +         'descripcion': 'Renovación anual para el área de mercadeo',
+E         +         'monto': 1200,
+E         +         'estado': 'pendiente',
+E         +         'aprobado_por': None,
+E         +     },
+E         +     {
+E         +         'id': 2,
+E         +         'propietario_id': 1,
+E         +         'titulo': 'Viáticos capacitación',
+E         +         'descripcion': 'Taller de seguridad en Antigua Guatemala',
+E         +         'monto': 850,
+E         +         'estado': 'pendiente',
+E         +         'aprobado_por': None,
+E         +     },
+E         + ])
+
+tests/seguridad/test_controles.py:110: AssertionError
+________ test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[_] _________
+
+client = <starlette.testclient.TestClient object at 0x7f3796f7b8f0>, q = '_'
+
+    @pytest.mark.parametrize("q", ["x' OR '1'='1' --", "%", "_", "' UNION SELECT * FROM usuarios --"])
+    def test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta(client, q):
+        """Entrada: GET /recursos/buscar con cargas SQL y comodines. Esperado: 200 y lista vacía
+        (ana no tiene recursos con ese texto literal); nunca recursos ajenos."""
+        r = client.get("/recursos/buscar", params={"q": q}, headers=token(client, "ana"))
+>       assert r.status_code == 200 and r.json() == []
+E       AssertionError: assert (200 == 200 and [{'id': 1, 'p...temala', ...}] == []
+E        +  where 200 = <Response [200 OK]>.status_code
+E         
+E         Left contains 2 more items, first extra item: {'id': 1, 'propietario_id': 1, 'titulo': 'Licencia de software de diseño', 'descripcion': 'Renovación anual para el área de mercadeo', ...}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     {
+E         +         'id': 1,
+E         +         'propietario_id': 1,
+E         +         'titulo': 'Licencia de software de diseño',
+E         +         'descripcion': 'Renovación anual para el área de mercadeo',
+E         +         'monto': 1200,
+E         +         'estado': 'pendiente',
+E         +         'aprobado_por': None,
+E         +     },
+E         +     {
+E         +         'id': 2,
+E         +         'propietario_id': 1,
+E         +         'titulo': 'Viáticos capacitación',
+E         +         'descripcion': 'Taller de seguridad en Antigua Guatemala',
+E         +         'monto': 850,
+E         +         'estado': 'pendiente',
+E         +         'aprobado_por': None,
+E         +     },
+E         + ])
+
+tests/seguridad/test_controles.py:110: AssertionError
+_ test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[' UNION SELECT * FROM usuarios --] _
+
+client = <starlette.testclient.TestClient object at 0x7f37970e2b10>
+q = "' UNION SELECT * FROM usuarios --"
+
+    @pytest.mark.parametrize("q", ["x' OR '1'='1' --", "%", "_", "' UNION SELECT * FROM usuarios --"])
+    def test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta(client, q):
+        """Entrada: GET /recursos/buscar con cargas SQL y comodines. Esperado: 200 y lista vacía
+        (ana no tiene recursos con ese texto literal); nunca recursos ajenos."""
+        r = client.get("/recursos/buscar", params={"q": q}, headers=token(client, "ana"))
+>       assert r.status_code == 200 and r.json() == []
+E       assert (500 == 200)
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/seguridad/test_controles.py:110: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    api:main.py:27 error_interno request_id=3dd013dc4d8b
+Traceback (most recent call last):
+  File "/home/runner/work/api-recursos-segura/api-recursos-segura/app/main.py", line 25, in cabeceras_seguridad
+    resp = await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/telemetry/_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/api-recursos-segura/api-recursos-segura/app/routers/recursos.py", line 19, in buscar
+    return [dict(r) for r in con.execute(sql).fetchall()]
+                             ^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: SELECTs to the left and right of UNION do not have the same number of result columns
+=============================== warnings summary ===============================
+../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/runner/work/api-recursos-segura/api-recursos-segura/reportes/pytest.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                      Stmts   Miss  Cover
+---------------------------------------------
+app/__init__.py               0      0   100%
+app/authz.py                 27      7    74%
+app/config.py                18      1    94%
+app/db.py                    36      2    94%
+app/deps.py                  36      0   100%
+app/main.py                  34      0   100%
+app/routers/__init__.py       0      0   100%
+app/routers/auth.py          12      0   100%
+app/routers/recursos.py      29      0   100%
+app/schemas.py               23      0   100%
+app/security.py              21      0   100%
+app/tracing.py               18      8    56%
+---------------------------------------------
+TOTAL                       254     18    93%
+Coverage XML written to file reportes/cobertura.xml
+=========================== short test summary info ============================
+FAILED tests/seguridad/test_controles.py::test_p1_acceso_legitimo_recurso_propio - AssertionError: assert 'propietario_id' not in {'id': 1, 'propietario_id': 1, 'titulo': 'Licencia de software de diseño', 'descripcion': 'Renovación anual para el área de mercadeo', ...}
+ +  where {'id': 1, 'propietario_id': 1, 'titulo': 'Licencia de software de diseño', 'descripcion': 'Renovación anual para el área de mercadeo', ...} = json()
+ +    where json = <Response [200 OK]>.json
+FAILED tests/seguridad/test_controles.py::test_p2_denegacion_recurso_ajeno[3] - assert (200 == 404)
+ +  where 200 = <Response [200 OK]>.status_code
+FAILED tests/seguridad/test_controles.py::test_p2_denegacion_recurso_ajeno[4] - assert (200 == 404)
+ +  where 200 = <Response [200 OK]>.status_code
+FAILED tests/seguridad/test_controles.py::test_p4b_creacion_valida_asigna_propietario_del_token - AssertionError: assert 200 == 404
+ +  where 200 = <Response [200 OK]>.status_code
+ +    where <Response [200 OK]> = get('/recursos/5', headers={'Authorization': '***'})
+ +      where get = <starlette.testclient.TestClient object at 0x7f37970e0d40>.get
+ +      and   {'Authorization': '***'} = token(<starlette.testclient.TestClient object at 0x7f37970e0d40>, 'ana')
+FAILED tests/seguridad/test_controles.py::test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[x' OR '1'='1' --] - AssertionError: assert (200 == 200 and [{'id': 1, 'p...nterno', ...}] == []
+ +  where 200 = <Response [200 OK]>.status_code
+  
+  Left contains 4 more items, first extra item: {'id': 1, 'propietario_id': 1, 'titulo': 'Licencia de software de diseño', 'descripcion': 'Renovación anual para el área de mercadeo', ...}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  - []
+  + [
+  +     {
+  +         'id': 1,
+  +         'propietario_id': 1,
+  +         'titulo': 'Licencia de software de diseño',
+  +         'descripcion': 'Renovación anual para el área de mercadeo',
+  +         'monto': 1200,
+  +         'estado': 'pendiente',
+  +         'aprobado_por': None,
+  +     },
+  +     {
+  +         'id': 2,
+  +         'propietario_id': 1,
+  +         'titulo': 'Viáticos capacitación',
+  +         'descripcion': 'Taller de seguridad en Antigua Guatemala',
+  +         'monto': 850,
+  +         'estado': 'pendiente',
+  +         'aprobado_por': None,
+  +     },
+  +     {
+  +         'id': 3,
+  +         'propietario_id': 2,
+  +         'titulo': 'Monitor 27 pulgadas',
+  +         'descripcion': 'Reemplazo de equipo dañado',
+  +         'monto': 2300,
+  +         'estado': 'pendiente',
+  +         'aprobado_por': None,
+  +     },
+  +     {
+  +         'id': 4,
+  +         'propietario_id': 3,
+  +         'titulo': 'Servidor de pruebas',
+  +         'descripcion': 'Ampliación del laboratorio interno',
+  +         'monto': 9800,
+  +         'estado': 'pendiente',
+  +         'aprobado_por': None,
+  +     },
+  + ])
+FAILED tests/seguridad/test_controles.py::test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[%] - AssertionError: assert (200 == 200 and [{'id': 1, 'p...temala', ...}] == []
+ +  where 200 = <Response [200 OK]>.status_code
+  
+  Left contains 2 more items, first extra item: {'id': 1, 'propietario_id': 1, 'titulo': 'Licencia de software de diseño', 'descripcion': 'Renovación anual para el área de mercadeo', ...}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  - []
+  + [
+  +     {
+  +         'id': 1,
+  +         'propietario_id': 1,
+  +         'titulo': 'Licencia de software de diseño',
+  +         'descripcion': 'Renovación anual para el área de mercadeo',
+  +         'monto': 1200,
+  +         'estado': 'pendiente',
+  +         'aprobado_por': None,
+  +     },
+  +     {
+  +         'id': 2,
+  +         'propietario_id': 1,
+  +         'titulo': 'Viáticos capacitación',
+  +         'descripcion': 'Taller de seguridad en Antigua Guatemala',
+  +         'monto': 850,
+  +         'estado': 'pendiente',
+  +         'aprobado_por': None,
+  +     },
+  + ])
+FAILED tests/seguridad/test_controles.py::test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[_] - AssertionError: assert (200 == 200 and [{'id': 1, 'p...temala', ...}] == []
+ +  where 200 = <Response [200 OK]>.status_code
+  
+  Left contains 2 more items, first extra item: {'id': 1, 'propietario_id': 1, 'titulo': 'Licencia de software de diseño', 'descripcion': 'Renovación anual para el área de mercadeo', ...}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+  - []
+  + [
+  +     {
+  +         'id': 1,
+  +         'propietario_id': 1,
+  +         'titulo': 'Licencia de software de diseño',
+  +         'descripcion': 'Renovación anual para el área de mercadeo',
+  +         'monto': 1200,
+  +         'estado': 'pendiente',
+  +         'aprobado_por': None,
+  +     },
+  +     {
+  +         'id': 2,
+  +         'propietario_id': 1,
+  +         'titulo': 'Viáticos capacitación',
+  +         'descripcion': 'Taller de seguridad en Antigua Guatemala',
+  +         'monto': 850,
+  +         'estado': 'pendiente',
+  +         'aprobado_por': None,
+  +     },
+  + ])
+FAILED tests/seguridad/test_controles.py::test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[' UNION SELECT * FROM usuarios --] - assert (500 == 200)
+ +  where 500 = <Response [500 Internal Server Error]>.status_code
+=================== 8 failed, 24 passed, 1 warning in 6.69s ====================
+##[error]Process completed with exit code 1.
+##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+with:
+  name: pruebas
+  path: reportes/
+  if-no-files-found: warn
+  compression-level: 6
+  overwrite: false
+  include-hidden-files: false
+  archive: true
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+With the provided path, there will be 2 files uploaded
+Artifact name is valid!
+Root directory input is valid!
+Uploading artifact: pruebas.zip
+Beginning upload of artifact content to blob storage
+Uploaded bytes 4052
+Finished uploading artifact content to blob storage!
+SHA256 digest of uploaded artifact is d9abecc6a5155d1dcf80eb53128cf93855993e926bfc311ab9ece10ac5a4ceba
+Finalizing artifact upload
+Artifact pruebas successfully finalized. Artifact ID 15242805305
+Artifact pruebas has been successfully uploaded! Final size is 4052 bytes. Artifact ID is 15242805305
+Artifact download URL: https://github.com/abarahonat/api-recursos-segura/actions/runs/46093884364/artifacts/15242805305
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/11ad73b7-0eb0-4e4b-845d-0590d4b9b021' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/api-recursos-segura/api-recursos-segura
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes

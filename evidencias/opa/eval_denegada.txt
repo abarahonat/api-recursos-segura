@@ -1,0 +1,15 @@
+$ opa eval --fail-defined -d security/opa/politicas.rego -i security/opa/pruebas/entrada-denegada.json 'data.ci.politicas.deny[x]' --format raw
+D-01 Dockerfile: la etapa final no declara USER (se ejecutaría como root)
+D-03 Dependencias: argon2-cffi no está fijada con una versión exacta (==)
+D-03 Dependencias: argon2-cffi no tiene hash de integridad
+D-03 Dependencias: fastapi no está fijada con una versión exacta (==)
+D-03 Dependencias: fastapi no tiene hash de integridad
+D-03 Dependencias: opentelemetry-instrumentation-fastapi no está fijada con una versión exacta (==)
+D-03 Dependencias: opentelemetry-instrumentation-fastapi no tiene hash de integridad
+D-03 Dependencias: opentelemetry-sdk no está fijada con una versión exacta (==)
+D-03 Dependencias: opentelemetry-sdk no tiene hash de integridad
+D-03 Dependencias: pyjwt no está fijada con una versión exacta (==)
+D-03 Dependencias: pyjwt no tiene hash de integridad
+D-03 Dependencias: uvicorn no está fijada con una versión exacta (==)
+D-03 Dependencias: uvicorn no tiene hash de integridad
+(código de salida: 1)

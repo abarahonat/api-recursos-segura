@@ -1,0 +1,11 @@
+$ python scripts/sbom_buscar.py evidencias/sbom/sbom.cdx.json starlette
+Componente: starlette 1.10.0  purl=pkg:pypi/starlette@1.10.0
+Tipo: transitiva
+  Ruta: api-recursos-segura -> fastapi -> starlette
+  Ruta: api-recursos-segura -> opentelemetry-instrumentation-fastapi -> fastapi -> starlette
+$ python scripts/sbom_buscar.py evidencias/sbom/sbom.cdx.json cffi
+Componente: cffi 2.1.1  purl=pkg:pypi/cffi@2.1.1
+Tipo: transitiva
+  Ruta: api-recursos-segura -> argon2-cffi -> argon2-cffi-bindings -> cffi
+$ python scripts/sbom_buscar.py evidencias/sbom/sbom.cdx.json requests
+requests: no está en el inventario; la alerta no aplica a esta versión.

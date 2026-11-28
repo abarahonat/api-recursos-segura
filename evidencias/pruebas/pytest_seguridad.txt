@@ -1,0 +1,68 @@
+$ python -m pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- python
+rootdir: /home/claude/t5/api-recursos-segura
+configfile: pytest.ini
+testpaths: tests/seguridad
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 32 items
+
+tests/seguridad/test_controles.py::test_p1_acceso_legitimo_recurso_propio PASSED [  3%]
+tests/seguridad/test_controles.py::test_p2_denegacion_recurso_ajeno[3] PASSED [  6%]
+tests/seguridad/test_controles.py::test_p2_denegacion_recurso_ajeno[4] PASSED [  9%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[sin_token-None] PASSED [ 12%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[esquema_incorrecto-Basic YW5hOmxhYg==] PASSED [ 15%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[token_malformado-Bearer abc.def.ghi] PASSED [ 18%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[firma_con_otra_clave-cabecera3] PASSED [ 21%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[alg_none-cabecera4] PASSED [ 25%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[expirado-cabecera5] PASSED [ 28%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[audiencia_incorrecta-cabecera6] PASSED [ 31%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[emisor_incorrecto-cabecera7] PASSED [ 34%]
+tests/seguridad/test_controles.py::test_p3_solicitud_sin_autenticacion_valida[sin_exp-cabecera8] PASSED [ 37%]
+tests/seguridad/test_controles.py::test_p3b_login_con_credenciales_invalidas_es_generico PASSED [ 40%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo0-propietario_id] PASSED [ 43%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo1-estado] PASSED [ 46%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo2-monto] PASSED [ 50%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo3-monto] PASSED [ 53%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo4-titulo] PASSED [ 56%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo5-titulo] PASSED [ 59%]
+tests/seguridad/test_controles.py::test_p4_validacion_de_entrada_inesperada[cuerpo6-titulo] PASSED [ 62%]
+tests/seguridad/test_controles.py::test_p4b_creacion_valida_asigna_propietario_del_token PASSED [ 65%]
+tests/seguridad/test_controles.py::test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[x' OR '1'='1' --] PASSED [ 68%]
+tests/seguridad/test_controles.py::test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[%] PASSED [ 71%]
+tests/seguridad/test_controles.py::test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[_] PASSED [ 75%]
+tests/seguridad/test_controles.py::test_p4c_busqueda_con_metacaracteres_no_altera_la_consulta[' UNION SELECT * FROM usuarios --] PASSED [ 78%]
+tests/seguridad/test_controles.py::test_p4d_busqueda_legitima PASSED     [ 81%]
+tests/seguridad/test_controles.py::test_p5_empleado_no_puede_aprobar PASSED [ 84%]
+tests/seguridad/test_controles.py::test_p5b_supervisor_no_aprueba_su_propia_solicitud PASSED [ 87%]
+tests/seguridad/test_controles.py::test_p5c_supervisor_aprueba_solicitud_ajena_una_sola_vez PASSED [ 90%]
+tests/seguridad/test_controles.py::test_p5d_supervisor_puede_consultar_para_aprobar PASSED [ 93%]
+tests/seguridad/test_controles.py::test_cabeceras_de_seguridad PASSED    [ 96%]
+tests/seguridad/test_controles.py::test_configuracion_sin_secreto_no_arranca PASSED [100%]
+
+=============================== warnings summary ===============================
+../.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                      Stmts   Miss  Cover
+---------------------------------------------
+app/__init__.py               0      0   100%
+app/authz.py                 27      1    96%
+app/config.py                18      1    94%
+app/db.py                    36      0   100%
+app/deps.py                  36      0   100%
+app/main.py                  34      3    91%
+app/routers/__init__.py       0      0   100%
+app/routers/auth.py          12      0   100%
+app/routers/recursos.py      32      0   100%
+app/schemas.py               23      0   100%
+app/security.py              21      0   100%
+app/tracing.py               18      8    56%
+---------------------------------------------
+TOTAL                       257     13    95%
+======================== 32 passed, 1 warning in 10.12s ========================

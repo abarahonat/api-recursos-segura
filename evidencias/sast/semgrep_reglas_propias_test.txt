@@ -1,0 +1,5 @@
+$ semgrep --test security/semgrep/ --metrics=off
+  Scanning 1 file with 3 Code rules:
+  Scanning 1 file with 3 python rules.
+3/3: ✓ All tests passed
+No tests for fixes found.

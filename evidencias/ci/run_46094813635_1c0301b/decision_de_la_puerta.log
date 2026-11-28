@@ -1,0 +1,74 @@
+﻿2026-11-28T01:48:28.3550932Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {8d5d516f-a124-44c1-b288-8d894b08201d}
+Region: westus2
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261122.23.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Complete job name: Decisión de la puerta
+##[group]Run echo "## Resultado de las puertas de seguridad" >> "$GITHUB_STEP_SUMMARY"
+[36;1mecho "## Resultado de las puertas de seguridad" >> "$GITHUB_STEP_SUMMARY"[0m
+[36;1mecho "| Puerta | Resultado |" >> "$GITHUB_STEP_SUMMARY"[0m
+[36;1mecho "|---|---|" >> "$GITHUB_STEP_SUMMARY"[0m
+[36;1mecho "$RESULTADOS" | python3 -c "import json,sys;[print(f'| {k} | {v[\"result\"]} |') for k,v in json.load(sys.stdin).items()]" >> "$GITHUB_STEP_SUMMARY"[0m
+[36;1mecho "$RESULTADOS" | python3 -c "import json,sys;r=json.load(sys.stdin);bad=[k for k,v in r.items() if v['result']!='success'];print('BLOQUEADO por:',bad) if bad else print('APROBADO');sys.exit(1 if bad else 0)"[0m
+shell: /usr/bin/bash -e {0}
+env:
+  PYTHON_VERSION: 3.12
+  SEMGREP_VERSION: 1.187.0
+  SEMGREP_RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+  PIP_AUDIT_VERSION: 2.10.1
+  CYCLONEDX_VERSION: 9.0.0
+  CHECKOV_VERSION: 3.4.11
+  OPA_VERSION: 1.23.0
+  OPA_SHA256: 5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:stable
+  RESULTADOS: {
+  "pruebas": {
+    "result": "success",
+    "outputs": {}
+  },
+  "sast": {
+    "result": "success",
+    "outputs": {}
+  },
+  "sca": {
+    "result": "success",
+    "outputs": {}
+  },
+  "politicas": {
+    "result": "success",
+    "outputs": {}
+  },
+  "contenedor": {
+    "result": "success",
+    "outputs": {}
+  }
+}
+##[endgroup]
+APROBADO
+Cleaning up orphan processes

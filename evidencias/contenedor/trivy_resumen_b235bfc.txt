@@ -1,0 +1,6 @@
+Report Summary
+api-recursos:b235bfcd02c1c65f7ccc2332d14f3f625b892a19 (debian 13.8)
+Total: 133 (MEDIUM: 79, HIGH: 54, CRITICAL: 0)
+Python (python-pkg)
+Total: 10 (MEDIUM: 10, HIGH: 0, CRITICAL: 0)
+Report Summary

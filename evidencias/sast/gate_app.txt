@@ -1,0 +1,6 @@
+$ python scripts/gates/semgrep_gate.py evidencias/sast/semgrep_app.json
+::warning file=app/main.py,line=21,title=Semgrep (advertencia) useless-inner-function::function `cabeceras_seguridad` is defined inside a function but never used
+::warning file=app/main.py,line=37,title=Semgrep (advertencia) useless-inner-function::function `salud` is defined inside a function but never used
+::warning file=app/tracing.py,line=22,title=Semgrep (advertencia) open-never-closed::file object opened without corresponding close
+Semgrep: 0 hallazgo(s) bloqueante(s), 3 advertencia(s).
+(código de salida: 0)

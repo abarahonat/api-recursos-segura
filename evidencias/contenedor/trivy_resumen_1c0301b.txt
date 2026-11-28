@@ -1,0 +1,4 @@
+Report Summary
+api-recursos:1c0301bdb92a3777281fba7580bef494fc652078 (debian 13.8)
+Total: 132 (MEDIUM: 79, HIGH: 53, CRITICAL: 0)
+Report Summary
