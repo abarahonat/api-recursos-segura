@@ -23,7 +23,9 @@ Identidades de prueba: `ana` / `Lab-Ana-2026!` y `bruno` / `Lab-Bruno-2026!` (em
 
 ```
 app/                    versión corregida (la única que se empaqueta en la imagen)
+lab_vulnerable/         VARIANTE VULNERABLE 1.0.0, aislada; solo para reproducir D1 y D2
 tests/seguridad/        pruebas de controles (puerta bloqueante del pipeline)
+tests/lab/              reproducción de defectos y retest en condiciones equivalentes
 security/semgrep/       reglas propias de Semgrep y sus casos de prueba
 security/opa/           política Rego y pruebas (permitido / denegado)
 security/zap/           umbral de alertas de ZAP Baseline
@@ -54,12 +56,14 @@ docker build -t api-recursos .
 docker run --rm -p 127.0.0.1:8000:8000 -e JWT_SECRET="$(openssl rand -base64 48)" api-recursos
 ```
 
+Variante vulnerable (solo en 127.0.0.1): `uvicorn lab_vulnerable.main:create_app --factory --host 127.0.0.1 --port 8001`.
 
 ## Reproducción de los controles
 
 ```bash
 python -m venv .venv-tools && .venv-tools/bin/pip install -r requirements-tools.txt   # herramientas aisladas
 python -m pytest -v                       # pruebas de controles
+python -m pytest -v tests/lab             # reproducción de D1 (BOLA) y D2 (SQLi) y retest
 ./scripts/verificar_local.sh              # pruebas + Semgrep + pip-audit + OPA + Checkov
 semgrep --test security/semgrep/          # casos de las reglas propias
 opa test security/opa -v                  # casos permitido / denegado de la política
@@ -72,6 +76,7 @@ Trivy y ZAP Baseline se ejecutan en el job `contenedor` del pipeline (requieren 
 
 | Puerta | Bloquea (falla el job) | Solo advierte (`::warning`) |
 |---|---|---|
+| Pruebas | Cualquier prueba de `tests/seguridad` fallida | Reproducción de defectos (`tests/lab`) |
 | SAST | Semgrep: severidad ERROR y categoría `security`; casos de reglas propias fallidos | Hallazgos de mantenibilidad o buenas prácticas |
 | SCA | Vulnerabilidad conocida en dependencias de ejecución | Vulnerabilidad en dependencias de desarrollo |
 | OPA | Contenedor como root, imagen `latest`, dependencia sin versión o sin hash, `ADD` remoto | Imagen sin digest, sin `HEALTHCHECK` |

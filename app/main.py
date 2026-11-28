@@ -14,7 +14,7 @@ log = logging.getLogger("api")
 def create_app(settings=None, router_recursos=None) -> FastAPI:
     settings = settings or config.cargar()
     db.inicializar(settings.db_path)
-    app = FastAPI(title="API de recursos internos", version="1.0.0", docs_url=None, redoc_url=None)
+    app = FastAPI(title="API de recursos internos", version="1.1.0", docs_url=None, redoc_url=None)
     app.state.settings = settings
     tracing.configurar(app, settings.trace_file)
 
