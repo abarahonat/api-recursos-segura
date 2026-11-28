@@ -1,0 +1,252 @@
+# Pipeline de seguridad: cada job es una puerta. Un job fallido BLOQUEA la integración;
+# las advertencias se publican como anotaciones ::warning y no detienen el flujo.
+name: seguridad
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read          # GITHUB_TOKEN de solo lectura (mínimo privilegio)
+
+concurrency:
+  group: seguridad-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  SEMGREP_VERSION: "1.187.0"
+  SEMGREP_RULES_COMMIT: "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2"
+  PIP_AUDIT_VERSION: "2.10.1"
+  CYCLONEDX_VERSION: "9.0.0"
+  CHECKOV_VERSION: "3.4.11"
+  OPA_VERSION: "1.23.0"
+  OPA_SHA256: "5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a"
+  TRIVY_VERSION: "0.76.2"
+  TRIVY_SHA256: "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf"
+  ZAP_IMAGE: "ghcr.io/zaproxy/zaproxy:stable"
+
+jobs:
+  pruebas:
+    name: "Puerta 1 · pruebas de seguridad"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - name: Instalar dependencias fijadas
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Pruebas automatizadas de controles (BLOQUEANTE)
+        run: |
+          mkdir -p reportes
+          python -m pytest -v --junitxml=reportes/pytest.xml --cov=app --cov-report=term --cov-report=xml:reportes/cobertura.xml
+      - name: Reproducción de defectos en la variante aislada (informativo)
+        if: ${{ always() && hashFiles('tests/lab/*.py') != '' }}
+        continue-on-error: true
+        run: python -m pytest -v tests/lab --junitxml=reportes/pytest-lab.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: pruebas, path: reportes/ }
+
+  sast:
+    name: "Puerta 2 · SAST (Semgrep)"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - name: Instalar Semgrep y reglas comunitarias en versión fija
+        run: |
+          pip install "semgrep==${SEMGREP_VERSION}"
+          git init -q semgrep-rules && cd semgrep-rules
+          git fetch -q --depth 1 https://github.com/semgrep/semgrep-rules.git "${SEMGREP_RULES_COMMIT}"
+          git checkout -q FETCH_HEAD
+      - name: Pruebas unitarias de las reglas propias (BLOQUEANTE)
+        run: semgrep --test security/semgrep/ --metrics=off
+      - name: Análisis del código de producción
+        run: |
+          mkdir -p reportes
+          semgrep scan --metrics=off --disable-version-check \
+            --config semgrep-rules/python --config security/semgrep/reglas-proyecto.yaml \
+            --json-output=reportes/semgrep.json --sarif-output=reportes/semgrep.sarif app/
+      - name: Umbral SAST (ERROR + categoría security = BLOQUEO; resto = advertencia)
+        run: python scripts/gates/semgrep_gate.py reportes/semgrep.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: sast, path: reportes/ }
+
+  sca:
+    name: "Puerta 3 · SCA y SBOM"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - name: Instalar herramientas
+        run: pip install "pip-audit==${PIP_AUDIT_VERSION}" "cyclonedx-bom==${CYCLONEDX_VERSION}"
+      - name: Dependencias de ejecución (BLOQUEANTE si hay vulnerabilidad conocida)
+        run: |
+          mkdir -p reportes
+          pip-audit -r requirements.txt --format json -o reportes/pip-audit.json --desc on || true
+          python - <<'PY'
+          import json, sys
+          d = json.load(open("reportes/pip-audit.json"))
+          vulns = [(x["name"], x["version"], v["id"], v.get("fix_versions")) for x in d["dependencies"] for v in x.get("vulns", [])]
+          for n, ver, vid, fix in vulns:
+              print(f"::error title=SCA (BLOQUEO) {n} {ver}::{vid} corregida en {fix}")
+          print(f"pip-audit: {len(d['dependencies'])} componentes auditados, {len(vulns)} vulnerabilidad(es) conocida(s)")
+          sys.exit(1 if vulns else 0)
+          PY
+      - name: Dependencias de desarrollo (advertencia)
+        run: |
+          pip-audit -r requirements.txt -r requirements-dev.txt --format json -o reportes/pip-audit-dev.json \
+            || echo "::warning title=SCA desarrollo::Revisar reportes/pip-audit-dev.json"
+      - name: SBOM CycloneDX 1.6 (JSON validado)
+        run: |
+          python -m venv /tmp/app && /tmp/app/bin/pip install -q -r requirements.txt
+          cyclonedx-py environment --pyproject pyproject.toml --spec-version 1.6 --output-reproducible \
+            --validate --output-format JSON -o reportes/sbom.cdx.json /tmp/app/bin/python
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: sca-sbom, path: reportes/ }
+
+  politicas:
+    name: "Puerta 4 · políticas OPA e IaC (Checkov)"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - name: Instalar OPA verificando su hash
+        run: |
+          curl -sSfL -o opa "https://github.com/open-policy-agent/opa/releases/download/v${OPA_VERSION}/opa_linux_amd64_static"
+          echo "${OPA_SHA256}  opa" | sha256sum -c -
+          chmod +x opa && sudo mv opa /usr/local/bin/opa
+      - name: Pruebas de la política (permitido / denegado)
+        run: opa test security/opa -v
+      - name: Evaluar Dockerfile y dependencias (BLOQUEANTE si deny no está vacío)
+        run: |
+          mkdir -p reportes
+          python scripts/gates/opa_input.py Dockerfile requirements.txt > reportes/opa-input.json
+          opa eval -d security/opa/politicas.rego -i reportes/opa-input.json 'data.ci.politicas.warn[x]' --format raw \
+            | sed -n 's/^/::warning title=OPA (advertencia)::/p' || true
+          opa eval -d security/opa/politicas.rego -i reportes/opa-input.json 'data.ci.politicas' --format pretty | tee reportes/opa-resultado.txt
+          # --fail-defined: código de salida 1 si existe al menos una denegación.
+          opa eval --fail-defined -d security/opa/politicas.rego -i reportes/opa-input.json 'data.ci.politicas.deny[x]' --format raw
+      - name: IaC con Checkov (BLOQUEANTE para hard-fail-on; resto advertencia)
+        if: always()
+        run: |
+          pip install "checkov==${CHECKOV_VERSION}"
+          checkov -d infra/terraform --config-file security/checkov.yaml -o cli -o json --output-file-path console,reportes/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: politicas-iac, path: reportes/ }
+
+  contenedor:
+    name: "Puerta 5 · imagen (Trivy) y DAST (ZAP Baseline)"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Construir imagen
+        run: docker build -t api-recursos:${{ github.sha }} .
+      - name: Instalar Trivy verificando su hash (no se usa trivy-action por el incidente de marzo de 2026)
+        run: |
+          curl -sSfL -o trivy.tgz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  trivy.tgz" | sha256sum -c -
+          tar -xzf trivy.tgz trivy && sudo mv trivy /usr/local/bin/ && trivy --version
+      - name: Escaneo de imagen
+        run: |
+          mkdir -p reportes
+          trivy image --scanners vuln,secret,misconfig --format json -o reportes/trivy.json api-recursos:${{ github.sha }}
+          trivy image --format table --severity CRITICAL,HIGH,MEDIUM api-recursos:${{ github.sha }} | tee reportes/trivy.txt
+          trivy image --format cyclonedx -o reportes/sbom-imagen.cdx.json api-recursos:${{ github.sha }}
+      - name: Umbral de imagen (CRITICAL con corrección disponible = BLOQUEO; HIGH = advertencia)
+        run: |
+          trivy image --severity HIGH --ignore-unfixed --exit-code 1 --quiet api-recursos:${{ github.sha }} > /dev/null \
+            || echo "::warning title=Trivy (advertencia)::Vulnerabilidades HIGH con corrección disponible; ver reportes/trivy.txt"
+          trivy image --severity CRITICAL --ignore-unfixed --exit-code 1 --format table api-recursos:${{ github.sha }}
+      - name: Desplegar laboratorio aislado (red interna de Docker, sin puertos publicados)
+        if: always()
+        run: |
+          docker network create --internal lab-dast
+          docker run -d --name api --network lab-dast -e JWT_SECRET="$(openssl rand -base64 48)" -e JWT_MINUTOS=60 api-recursos:${{ github.sha }}
+          for i in $(seq 1 30); do docker exec api python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/salud')" && break; sleep 1; done
+      - name: ZAP Baseline (BLOQUEANTE para alertas FAIL de security/zap/reglas.tsv)
+        if: always()
+        run: |
+          mkdir -p zap reportes && cp security/zap/reglas.tsv zap/ && chmod -R 777 zap
+          docker pull -q "${ZAP_IMAGE}"
+          # Se registra el digest exacto de la imagen usada para que la ejecución sea reproducible.
+          docker inspect --format '{{index .RepoDigests 0}}' "${ZAP_IMAGE}" | tee reportes/zap-imagen.txt
+          estado=0
+          # -I: las alertas WARN no fallan el paso; solo las FAIL definidas en reglas.tsv bloquean.
+          docker run --rm --network lab-dast -v "$PWD/zap:/zap/wrk:rw" "${ZAP_IMAGE}" \
+            zap-baseline.py -t http://api:8000/ -c reglas.tsv -J zap.json -r zap.html -w zap.md -j -I \
+            -z "-silent -config spider.maxDuration=2" || estado=$?
+          cp -r zap reportes/zap
+          echo "Código de salida de ZAP Baseline: $estado"
+          exit $estado
+      - name: ZAP API Scan autenticado con OpenAPI (BLOQUEANTE si hay alertas de riesgo alto)
+        if: always()
+        run: |
+          # Token de la identidad de prueba "ana" obtenido dentro de la red aislada.
+          TOKEN=$(docker exec api python -c "import json,urllib.request as u;r=u.urlopen(u.Request('http://127.0.0.1:8000/auth/token',data=json.dumps({'usuario':'ana','contrasena':'Lab-Ana-2026!'}).encode(),headers={'Content-Type':'application/json'}));print(json.load(r)['access_token'])")
+          echo "::add-mask::$TOKEN"
+          # ZAP_AUTH_HEADER_VALUE: mecanismo de la imagen oficial para añadir la cabecera a cada solicitud.
+          docker run --rm --network lab-dast -v "$PWD/zap:/zap/wrk:rw" \
+            -e ZAP_AUTH_HEADER=Authorization -e ZAP_AUTH_HEADER_VALUE="Bearer $TOKEN" -e ZAP_AUTH_HEADER_SITE=api \
+            "${ZAP_IMAGE}" zap-api-scan.py -t http://api:8000/openapi.json -f openapi \
+            -J zap-api.json -r zap-api.html -w zap-api.md -I -z "-silent" \
+            || true
+          mkdir -p reportes/zap && cp zap/zap-api.* reportes/zap/ 2>/dev/null || true
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("zap/zap-api.json"))
+          altas = 0
+          for sitio in d["site"]:
+              for a in sitio["alerts"]:
+                  nivel = {"3": "error", "2": "warning"}.get(a["riskcode"])
+                  if nivel:
+                      url = a["instances"][0]["uri"] if a["instances"] else ""
+                      print(f"::{nivel} title=ZAP {a['riskdesc']}::{a['name']} ({a['pluginid']}) x{a['count']} {url}")
+                  altas += a["riskcode"] == "3"
+          print(f"ZAP API Scan: {altas} alerta(s) de riesgo alto")
+          sys.exit(1 if altas else 0)
+          PY
+      - name: Rutas alcanzadas por ZAP (registro de acceso de la API)
+        if: always()
+        run: |
+          docker logs api > reportes/api.log 2>&1 || true
+          echo "Solicitudes recibidas por la API durante el DAST (método, ruta, estado):"
+          grep -oE '"(GET|POST|PUT|DELETE|PATCH|OPTIONS|HEAD) [^ ]+ HTTP/1.1" [0-9]{3}' reportes/api.log | sed -E 's/\?.*HTTP/ HTTP/' | sort | uniq -c | sort -rn | head -60
+          echo "--- zap-api.md ---"; cat reportes/zap/zap-api.md 2>/dev/null | head -150 || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: contenedor-dast, path: reportes/ }
+
+  decision:
+    name: "Decisión de la puerta"
+    if: always()
+    needs: [pruebas, sast, sca, politicas, contenedor]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Resumen
+        env:
+          RESULTADOS: ${{ toJSON(needs) }}
+        run: |
+          echo "## Resultado de las puertas de seguridad" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Puerta | Resultado |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          echo "$RESULTADOS" | python3 -c "import json,sys;[print(f'| {k} | {v[\"result\"]} |') for k,v in json.load(sys.stdin).items()]" >> "$GITHUB_STEP_SUMMARY"
+          echo "$RESULTADOS" | python3 -c "import json,sys;r=json.load(sys.stdin);bad=[k for k,v in r.items() if v['result']!='success'];print('BLOQUEADO por:',bad) if bad else print('APROBADO');sys.exit(1 if bad else 0)"

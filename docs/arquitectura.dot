@@ -1,0 +1,33 @@
+digraph G {
+  rankdir=TB; newrank=true; compound=true; nodesep=0.3; ranksep=0.4;
+  graph [fontname="Helvetica", fontsize=12, pad=0.2];
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#4A4A4A", penwidth=1.2, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555", arrowsize=0.7];
+
+  subgraph cluster_cli { label="Zona no confiable"; style="rounded,dashed"; color="#888888";
+    cli [label="Cliente HTTP\n(ana, bruno: empleado\ncarla: supervisora)"]; atk [label="Atacante\n(token robado / manipulado,\nIDs ajenos, cargas SQL)", fillcolor="#FDECEA", color="#C0392B"]; }
+
+  subgraph cluster_cont { label="Contenedor api-recursos · usuario 10001 (sin root)"; style="rounded,filled"; fillcolor="#EEF4FB"; color="#2F5597";
+    mw [label="Middleware HTTP\ncabeceras de seguridad\nerror genérico + request-id"];
+    val [label="Validación Pydantic\nextra=forbid, tipos,\nrangos y longitudes"];
+    authn [label="Autenticación\nJWT HS256 (lista permitida)\niss · aud · exp · firma"];
+    authz [label="Autorización central\nrol (función) +\npropietario (objeto)\nseparación de funciones"];
+    rt [label="Endpoints REST\n/auth/token · /recursos\n/recursos/buscar\n/recursos/{id}/aprobar"];
+    repo [label="Repositorio SQL\nconsultas parametrizadas"];
+    otel [label="OpenTelemetry\n(trazas locales)"];
+  }
+  subgraph cluster_data { label="Persistencia (volumen /data)"; style="rounded,filled"; fillcolor="#FFF8E1"; color="#B8860B";
+    db [label="SQLite\nusuarios (Argon2id)\nrecursos", shape=cylinder]; }
+  sec [label="Secreto JWT_SECRET\n(variable de entorno /\nsecreto del orquestador)", shape=note, fillcolor="#FFF8E1", color="#B8860B"];
+
+  subgraph cluster_sc { label="Cadena de suministro y CI/CD (componentes externos)"; style="rounded,filled"; fillcolor="#F3EEF8"; color="#6A3D9A";
+    pypi [label="PyPI\n28 paquetes fijados\ncon hash"]; img [label="Imagen base\npython:3.12-slim"]; gha [label="GitHub Actions\nacciones fijadas por SHA\nSemgrep · pip-audit · OPA\nCheckov · Trivy · ZAP"]; }
+
+  cli -> mw [label="HTTP + Bearer JWT"]; atk -> mw [style=dashed, color="#C0392B", fontcolor="#C0392B", label="abuso"];
+  mw -> val -> authn -> authz -> rt -> repo -> db;
+  sec -> authn [style=dotted, label="clave MAC"];
+  rt -> otel [style=dotted]; authz -> otel [style=dotted];
+  pypi -> gha [style=dashed]; img -> gha [style=dashed]; gha -> mw [style=dashed, lhead=cluster_cont, label="build + gates"];
+  {rank=same; cli; atk; pypi; img}
+  {rank=same; mw; gha}
+}

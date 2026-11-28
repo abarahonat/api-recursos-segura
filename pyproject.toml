@@ -1,0 +1,6 @@
+[project]
+name = "api-recursos-segura"
+version = "1.0.0"
+description = "API REST de recursos internos (laboratorio de Seguridad en Aplicaciones, MASI)"
+requires-python = ">=3.12"
+dependencies = ["fastapi", "uvicorn", "pyjwt", "argon2-cffi", "opentelemetry-sdk", "opentelemetry-instrumentation-fastapi"]

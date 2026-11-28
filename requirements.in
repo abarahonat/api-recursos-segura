@@ -1,0 +1,7 @@
+# Dependencias directas de ejecución (fijadas con hashes en requirements.txt mediante pip-compile)
+fastapi
+uvicorn
+pyjwt
+argon2-cffi
+opentelemetry-sdk
+opentelemetry-instrumentation-fastapi

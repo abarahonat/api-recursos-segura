@@ -1,0 +1,5 @@
+# Herramientas de análisis (se instalan en un entorno separado de la aplicación)
+semgrep==1.187.0
+pip-audit==2.10.1
+cyclonedx-bom==9.0.0
+checkov==3.4.11

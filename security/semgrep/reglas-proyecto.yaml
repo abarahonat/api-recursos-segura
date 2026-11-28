@@ -1,0 +1,75 @@
+rules:
+  - id: recurso-sin-autorizacion-de-propietario
+    message: >-
+      El endpoint obtiene un recurso por identificador y no invoca autorizar_lectura() ni
+      autorizar_aprobacion() antes de usarlo. Riesgo de BOLA/IDOR (OWASP API1:2023, CWE-639).
+    severity: ERROR
+    languages: [python]
+    metadata:
+      cwe: "CWE-639: Authorization Bypass Through User-Controlled Key"
+      owasp-api: "API1:2023 Broken Object Level Authorization"
+      asvs: "8.2.2"
+      category: security
+    patterns:
+      - pattern-inside: |
+          @$ROUTER.$METHOD(...)
+          def $HANDLER(...):
+            ...
+      - pattern: $REC = $DB.obtener_recurso(...)
+      - pattern-not-inside: |
+          $REC = $DB.obtener_recurso(...)
+          ...
+          autorizar_lectura($USR, $REC)
+      - pattern-not-inside: |
+          $REC = $DB.obtener_recurso(...)
+          ...
+          autorizar_aprobacion($USR, $REC)
+      - pattern-not-inside: |
+          with $CTX:
+            $REC = $DB.obtener_recurso(...)
+          ...
+          autorizar_lectura($USR, $REC)
+      - pattern-not-inside: |
+          with $CTX:
+            $REC = $DB.obtener_recurso(...)
+          ...
+          autorizar_aprobacion($USR, $REC)
+
+  - id: sql-construida-dinamicamente
+    message: >-
+      La sentencia SQL se construye con f-string, concatenación o format(). Use marcadores (?)
+      y pase los valores como parámetros (CWE-89, ASVS 1.2.4).
+    severity: ERROR
+    languages: [python]
+    metadata:
+      cwe: "CWE-89: SQL Injection"
+      asvs: "1.2.4"
+      category: security
+    pattern-either:
+      - patterns:
+          - pattern: $SQL = f"..."
+          - metavariable-regex:
+              metavariable: $SQL
+              regex: (?i)^(sql|query|consulta)$
+      - pattern: $CON.execute(f"...", ...)
+      - pattern: $CON.execute(f"...")
+      - pattern: $CON.execute($A + $B, ...)
+      - pattern: $CON.execute($A + $B)
+      - pattern: $CON.execute("...".format(...), ...)
+      - pattern: $CON.execute("...".format(...))
+
+  - id: jwt-decode-sin-validacion-estricta
+    message: >-
+      jwt.decode() sin lista explícita de algoritmos o con la verificación de firma desactivada
+      permite tokens alterados o con alg=none (CWE-347, ASVS 9.1.2).
+    severity: ERROR
+    languages: [python]
+    metadata:
+      cwe: "CWE-347: Improper Verification of Cryptographic Signature"
+      asvs: "9.1.2"
+      category: security
+    pattern-either:
+      - pattern: 'jwt.decode(..., options={..., "verify_signature": False, ...}, ...)'
+      - patterns:
+          - pattern: jwt.decode(...)
+          - pattern-not: jwt.decode(..., algorithms=$ALGS, ...)
