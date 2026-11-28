@@ -68,6 +68,7 @@ python -m pytest -v tests/lab             # reproducción de D1 (BOLA) y D2 (SQL
 semgrep --test security/semgrep/          # casos de las reglas propias
 opa test security/opa -v                  # casos permitido / denegado de la política
 python scripts/sbom_buscar.py evidencias/sbom/sbom.cdx.json starlette
+python scripts/ci_ejecuciones.py abarahonat/api-recursos-segura   # ejecuciones y resultado por puerta
 ```
 
 Trivy y ZAP Baseline se ejecutan en el job `contenedor` del pipeline (requieren Docker).

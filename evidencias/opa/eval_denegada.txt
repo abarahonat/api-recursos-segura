@@ -1,4 +1,4 @@
-$ opa eval --fail-defined -d security/opa/politicas.rego -i security/opa/pruebas/entrada-denegada.json 'data.ci.politicas.deny[x]' --format raw
+$ opa eval --fail-defined -d security/opa/politicas.rego -i security/opa-entradas/entrada-denegada.json 'data.ci.politicas.deny[x]' --format raw
 D-01 Dockerfile: la etapa final no declara USER (se ejecutaría como root)
 D-03 Dependencias: argon2-cffi no está fijada con una versión exacta (==)
 D-03 Dependencias: argon2-cffi no tiene hash de integridad

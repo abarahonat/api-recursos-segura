@@ -1,2 +1,2 @@
-$ opa eval --fail-defined -d security/opa/politicas.rego -i security/opa/pruebas/entrada-permitida.json 'data.ci.politicas.deny[x]' --format raw
+$ opa eval --fail-defined -d security/opa/politicas.rego -i security/opa-entradas/entrada-permitida.json 'data.ci.politicas.deny[x]' --format raw
 (código de salida: 0)
